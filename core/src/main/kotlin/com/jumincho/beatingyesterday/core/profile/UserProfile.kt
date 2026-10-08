@@ -1,4 +1,4 @@
-package com.jumincho.beatingyesterday.core.model
+package com.jumincho.beatingyesterday.core.profile
 
 import java.time.LocalDate
 
@@ -31,8 +31,8 @@ enum class ActivityLevel(val multiplier: Double) {
 /**
  * The person whose days are being compared.
  *
- * Instances are expected to have passed [com.jumincho.beatingyesterday.core.profile.ProfileValidator],
- * so every value is within its supported range.
+ * Instances are expected to have passed [ProfileValidator], so every value is within its supported
+ * range.
  */
 data class UserProfile(
     val name: String,

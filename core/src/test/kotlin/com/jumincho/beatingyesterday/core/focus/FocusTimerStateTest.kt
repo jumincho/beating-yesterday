@@ -1,4 +1,4 @@
-package com.jumincho.beatingyesterday.core.timer
+package com.jumincho.beatingyesterday.core.focus
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse

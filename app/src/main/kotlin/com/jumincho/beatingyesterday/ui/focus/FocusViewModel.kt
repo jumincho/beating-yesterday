@@ -2,12 +2,12 @@ package com.jumincho.beatingyesterday.ui.focus
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jumincho.beatingyesterday.core.data.FocusSessionRepository
-import com.jumincho.beatingyesterday.core.model.FocusSession
-import com.jumincho.beatingyesterday.core.timer.FocusTimer
-import com.jumincho.beatingyesterday.core.timer.FocusTimerState
-import com.jumincho.beatingyesterday.core.timer.StopResult
-import com.jumincho.beatingyesterday.core.timer.TimerMode
+import com.jumincho.beatingyesterday.core.focus.FocusSession
+import com.jumincho.beatingyesterday.core.focus.FocusSessionRepository
+import com.jumincho.beatingyesterday.core.focus.FocusTimer
+import com.jumincho.beatingyesterday.core.focus.FocusTimerState
+import com.jumincho.beatingyesterday.core.focus.StopResult
+import com.jumincho.beatingyesterday.core.focus.TimerMode
 import com.jumincho.beatingyesterday.ui.WhileUiSubscribed
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay

@@ -7,9 +7,9 @@ import com.jumincho.beatingyesterday.core.contest.Round
 import com.jumincho.beatingyesterday.core.contest.RoundOutcome
 import com.jumincho.beatingyesterday.core.contest.Verdict
 import com.jumincho.beatingyesterday.core.health.BmiCategory
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.MealType
-import com.jumincho.beatingyesterday.core.model.Sex
+import com.jumincho.beatingyesterday.core.meal.MealType
+import com.jumincho.beatingyesterday.core.profile.ActivityLevel
+import com.jumincho.beatingyesterday.core.profile.Sex
 
 /** Display name of the meal type. */
 @get:StringRes

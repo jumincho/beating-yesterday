@@ -2,7 +2,7 @@ package com.jumincho.beatingyesterday.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jumincho.beatingyesterday.core.data.ProfileRepository
+import com.jumincho.beatingyesterday.core.profile.ProfileRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map

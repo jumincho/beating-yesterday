@@ -5,7 +5,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.jumincho.beatingyesterday.BeatingYesterdayApplication
-import com.jumincho.beatingyesterday.core.model.MealType
+import com.jumincho.beatingyesterday.core.meal.MealType
 import com.jumincho.beatingyesterday.di.AppContainer
 import com.jumincho.beatingyesterday.ui.diet.DietViewModel
 import com.jumincho.beatingyesterday.ui.diet.MealEditorViewModel

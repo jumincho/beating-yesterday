@@ -28,9 +28,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jumincho.beatingyesterday.R
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.Sex
+import com.jumincho.beatingyesterday.core.profile.ActivityLevel
 import com.jumincho.beatingyesterday.core.profile.ProfileDraft
+import com.jumincho.beatingyesterday.core.profile.Sex
 import com.jumincho.beatingyesterday.ui.AppViewModelProvider
 import com.jumincho.beatingyesterday.ui.theme.BeatingYesterdayTheme
 

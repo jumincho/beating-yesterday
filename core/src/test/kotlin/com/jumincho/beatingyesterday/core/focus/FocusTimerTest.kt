@@ -1,6 +1,5 @@
-package com.jumincho.beatingyesterday.core.timer
+package com.jumincho.beatingyesterday.core.focus
 
-import com.jumincho.beatingyesterday.core.model.FocusSession
 import com.jumincho.beatingyesterday.core.testing.FakeFocusSessionRepository
 import com.jumincho.beatingyesterday.core.testing.InMemoryTimerStateStore
 import com.jumincho.beatingyesterday.core.testing.MutableClock

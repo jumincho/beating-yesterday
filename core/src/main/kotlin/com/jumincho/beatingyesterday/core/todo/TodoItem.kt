@@ -1,4 +1,4 @@
-package com.jumincho.beatingyesterday.core.model
+package com.jumincho.beatingyesterday.core.todo
 
 import java.time.LocalDate
 

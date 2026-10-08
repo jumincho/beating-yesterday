@@ -8,10 +8,10 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.jumincho.beatingyesterday.core.data.ProfileRepository
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.Sex
-import com.jumincho.beatingyesterday.core.model.UserProfile
+import com.jumincho.beatingyesterday.core.profile.ActivityLevel
+import com.jumincho.beatingyesterday.core.profile.ProfileRepository
+import com.jumincho.beatingyesterday.core.profile.Sex
+import com.jumincho.beatingyesterday.core.profile.UserProfile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map

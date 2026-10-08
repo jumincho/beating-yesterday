@@ -24,7 +24,7 @@ data object ProfileRoute
  * The meal editor.
  *
  * @property epochDay the day a new meal is logged for.
- * @property mealType name of the pre-selected [com.jumincho.beatingyesterday.core.model.MealType].
+ * @property mealType name of the pre-selected [com.jumincho.beatingyesterday.core.meal.MealType].
  * @property mealId the meal to edit, or `0` to add a new one.
  */
 @Serializable

@@ -1,7 +1,7 @@
 package com.jumincho.beatingyesterday.data
 
-import com.jumincho.beatingyesterday.core.data.FocusSessionRepository
-import com.jumincho.beatingyesterday.core.model.FocusSession
+import com.jumincho.beatingyesterday.core.focus.FocusSession
+import com.jumincho.beatingyesterday.core.focus.FocusSessionRepository
 import com.jumincho.beatingyesterday.data.local.FocusSessionDao
 import com.jumincho.beatingyesterday.data.local.FocusSessionEntity
 import kotlinx.coroutines.flow.Flow

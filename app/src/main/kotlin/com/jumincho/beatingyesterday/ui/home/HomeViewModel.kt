@@ -3,12 +3,12 @@ package com.jumincho.beatingyesterday.ui.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jumincho.beatingyesterday.core.contest.Scoreboard
-import com.jumincho.beatingyesterday.core.data.FocusSessionRepository
-import com.jumincho.beatingyesterday.core.data.MealRepository
-import com.jumincho.beatingyesterday.core.data.ProfileRepository
-import com.jumincho.beatingyesterday.core.data.TodoRepository
-import com.jumincho.beatingyesterday.core.data.observeDailyTotals
+import com.jumincho.beatingyesterday.core.contest.observeDailyTotals
+import com.jumincho.beatingyesterday.core.focus.FocusSessionRepository
 import com.jumincho.beatingyesterday.core.health.HealthCalculator
+import com.jumincho.beatingyesterday.core.meal.MealRepository
+import com.jumincho.beatingyesterday.core.profile.ProfileRepository
+import com.jumincho.beatingyesterday.core.todo.TodoRepository
 import com.jumincho.beatingyesterday.ui.WhileUiSubscribed
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow

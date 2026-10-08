@@ -1,8 +1,5 @@
 package com.jumincho.beatingyesterday.core.profile
 
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.Sex
-import com.jumincho.beatingyesterday.core.model.UserProfile
 import com.jumincho.beatingyesterday.core.validation.FieldError
 import com.jumincho.beatingyesterday.core.validation.numberError
 import com.jumincho.beatingyesterday.core.validation.textError

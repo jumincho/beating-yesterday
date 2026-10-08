@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jumincho.beatingyesterday.R
-import com.jumincho.beatingyesterday.core.model.TodoItem
+import com.jumincho.beatingyesterday.core.todo.TodoItem
 import com.jumincho.beatingyesterday.ui.AppViewModelProvider
 import com.jumincho.beatingyesterday.ui.components.EmptyState
 import com.jumincho.beatingyesterday.ui.components.LoadingState

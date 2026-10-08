@@ -2,8 +2,8 @@ package com.jumincho.beatingyesterday.ui.tasks
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jumincho.beatingyesterday.core.data.TodoRepository
-import com.jumincho.beatingyesterday.core.model.TodoItem
+import com.jumincho.beatingyesterday.core.todo.TodoItem
+import com.jumincho.beatingyesterday.core.todo.TodoRepository
 import com.jumincho.beatingyesterday.ui.WhileUiSubscribed
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow

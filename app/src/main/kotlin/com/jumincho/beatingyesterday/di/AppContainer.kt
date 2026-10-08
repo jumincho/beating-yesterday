@@ -2,15 +2,15 @@ package com.jumincho.beatingyesterday.di
 
 import android.content.Context
 import com.jumincho.beatingyesterday.BuildConfig
-import com.jumincho.beatingyesterday.core.data.FocusSessionRepository
-import com.jumincho.beatingyesterday.core.data.MealRepository
-import com.jumincho.beatingyesterday.core.data.ProfileRepository
-import com.jumincho.beatingyesterday.core.data.TodoRepository
+import com.jumincho.beatingyesterday.core.focus.FocusSessionRepository
+import com.jumincho.beatingyesterday.core.focus.FocusTimer
 import com.jumincho.beatingyesterday.core.food.FoodSafetyKoreaClient
 import com.jumincho.beatingyesterday.core.food.FoodSearchService
+import com.jumincho.beatingyesterday.core.meal.MealRepository
+import com.jumincho.beatingyesterday.core.profile.ProfileRepository
 import com.jumincho.beatingyesterday.core.time.DeviceClock
 import com.jumincho.beatingyesterday.core.time.observeToday
-import com.jumincho.beatingyesterday.core.timer.FocusTimer
+import com.jumincho.beatingyesterday.core.todo.TodoRepository
 import com.jumincho.beatingyesterday.data.RoomFocusSessionRepository
 import com.jumincho.beatingyesterday.data.RoomMealRepository
 import com.jumincho.beatingyesterday.data.RoomTodoRepository

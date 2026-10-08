@@ -1,7 +1,7 @@
 package com.jumincho.beatingyesterday.data
 
-import com.jumincho.beatingyesterday.core.data.TodoRepository
-import com.jumincho.beatingyesterday.core.model.TodoItem
+import com.jumincho.beatingyesterday.core.todo.TodoItem
+import com.jumincho.beatingyesterday.core.todo.TodoRepository
 import com.jumincho.beatingyesterday.data.local.TodoDao
 import com.jumincho.beatingyesterday.data.local.TodoEntity
 import kotlinx.coroutines.flow.Flow

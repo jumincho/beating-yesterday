@@ -2,15 +2,15 @@ package com.jumincho.beatingyesterday.ui.diet
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jumincho.beatingyesterday.core.data.MealRepository
 import com.jumincho.beatingyesterday.core.food.FoodItem
 import com.jumincho.beatingyesterday.core.food.FoodSearchError
 import com.jumincho.beatingyesterday.core.food.FoodSearchResult
 import com.jumincho.beatingyesterday.core.food.FoodSearchService
+import com.jumincho.beatingyesterday.core.meal.MealEntry
+import com.jumincho.beatingyesterday.core.meal.MealRepository
+import com.jumincho.beatingyesterday.core.meal.MealType
 import com.jumincho.beatingyesterday.core.meal.MealValidationResult
 import com.jumincho.beatingyesterday.core.meal.MealValidator
-import com.jumincho.beatingyesterday.core.model.MealEntry
-import com.jumincho.beatingyesterday.core.model.MealType
 import com.jumincho.beatingyesterday.core.validation.FieldError
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow

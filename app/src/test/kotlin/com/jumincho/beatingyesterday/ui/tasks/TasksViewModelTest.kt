@@ -1,7 +1,7 @@
 package com.jumincho.beatingyesterday.ui.tasks
 
-import com.jumincho.beatingyesterday.core.model.TodoItem
 import com.jumincho.beatingyesterday.core.testing.FakeTodoRepository
+import com.jumincho.beatingyesterday.core.todo.TodoItem
 import com.jumincho.beatingyesterday.testing.MainDispatcherExtension
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow

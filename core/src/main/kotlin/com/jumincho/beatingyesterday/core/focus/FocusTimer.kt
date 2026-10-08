@@ -1,7 +1,5 @@
-package com.jumincho.beatingyesterday.core.timer
+package com.jumincho.beatingyesterday.core.focus
 
-import com.jumincho.beatingyesterday.core.data.FocusSessionRepository
-import com.jumincho.beatingyesterday.core.model.FocusSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -19,15 +17,6 @@ import java.time.Instant
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.toKotlinDuration
-
-/** Persists the [FocusTimerState] so a running session survives process death. */
-interface TimerStateStore {
-    /** The last written state, or [FocusTimerState.Idle] if there is none. */
-    suspend fun read(): FocusTimerState
-
-    /** Replaces the stored state. */
-    suspend fun write(state: FocusTimerState)
-}
 
 /** What [FocusTimer.stop] did. */
 sealed interface StopResult {

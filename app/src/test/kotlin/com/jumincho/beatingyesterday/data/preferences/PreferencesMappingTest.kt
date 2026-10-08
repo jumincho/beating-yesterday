@@ -3,11 +3,11 @@ package com.jumincho.beatingyesterday.data.preferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.Sex
-import com.jumincho.beatingyesterday.core.model.UserProfile
-import com.jumincho.beatingyesterday.core.timer.FocusTimerState
-import com.jumincho.beatingyesterday.core.timer.TimerMode
+import com.jumincho.beatingyesterday.core.focus.FocusTimerState
+import com.jumincho.beatingyesterday.core.focus.TimerMode
+import com.jumincho.beatingyesterday.core.profile.ActivityLevel
+import com.jumincho.beatingyesterday.core.profile.Sex
+import com.jumincho.beatingyesterday.core.profile.UserProfile
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test

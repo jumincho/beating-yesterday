@@ -32,9 +32,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.jumincho.beatingyesterday.R
 import com.jumincho.beatingyesterday.core.health.HealthMetrics
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.Sex
+import com.jumincho.beatingyesterday.core.profile.ActivityLevel
 import com.jumincho.beatingyesterday.core.profile.ProfileField
+import com.jumincho.beatingyesterday.core.profile.Sex
 import com.jumincho.beatingyesterday.core.validation.FieldError
 import com.jumincho.beatingyesterday.ui.format.bmiText
 import com.jumincho.beatingyesterday.ui.format.description

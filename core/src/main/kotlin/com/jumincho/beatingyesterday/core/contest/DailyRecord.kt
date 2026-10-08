@@ -21,25 +21,3 @@ data class DailyRecord(
     val hasActivity: Boolean
         get() = intakeKcal != null || focusTime.isPositive() || tasksCompleted > 0
 }
-
-/**
- * Per-day aggregates as produced by the repositories. Days missing from a map had nothing logged
- * for that metric.
- */
-data class DailyTotals(
-    val intakeKcal: Map<LocalDate, Int> = emptyMap(),
-    val focusTime: Map<LocalDate, Duration> = emptyMap(),
-    val tasksCompleted: Map<LocalDate, Int> = emptyMap(),
-) {
-    /** The [DailyRecord] for [date]; empty if nothing was logged. */
-    fun recordFor(date: LocalDate): DailyRecord = DailyRecord(
-        date = date,
-        intakeKcal = intakeKcal[date],
-        focusTime = focusTime[date] ?: Duration.ZERO,
-        tasksCompleted = tasksCompleted[date] ?: 0,
-    )
-
-    /** The earliest day with any data, or `null` if there is none. */
-    val firstDate: LocalDate?
-        get() = (intakeKcal.keys + focusTime.keys + tasksCompleted.keys).minOrNull()
-}

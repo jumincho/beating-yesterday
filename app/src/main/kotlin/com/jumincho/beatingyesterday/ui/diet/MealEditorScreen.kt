@@ -51,7 +51,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jumincho.beatingyesterday.R
 import com.jumincho.beatingyesterday.core.food.FoodItem
 import com.jumincho.beatingyesterday.core.food.FoodSearchError
-import com.jumincho.beatingyesterday.core.model.MealType
+import com.jumincho.beatingyesterday.core.meal.MealType
 import com.jumincho.beatingyesterday.core.validation.FieldError
 import com.jumincho.beatingyesterday.ui.components.InfoCard
 import com.jumincho.beatingyesterday.ui.components.LoadingState

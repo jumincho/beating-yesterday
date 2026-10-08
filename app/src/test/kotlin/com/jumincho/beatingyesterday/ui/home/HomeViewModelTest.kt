@@ -2,18 +2,18 @@ package com.jumincho.beatingyesterday.ui.home
 
 import com.jumincho.beatingyesterday.core.contest.RoundOutcome
 import com.jumincho.beatingyesterday.core.contest.Verdict
+import com.jumincho.beatingyesterday.core.focus.FocusSession
 import com.jumincho.beatingyesterday.core.health.HealthCalculator
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.FocusSession
-import com.jumincho.beatingyesterday.core.model.MealEntry
-import com.jumincho.beatingyesterday.core.model.MealType
-import com.jumincho.beatingyesterday.core.model.Sex
-import com.jumincho.beatingyesterday.core.model.TodoItem
-import com.jumincho.beatingyesterday.core.model.UserProfile
+import com.jumincho.beatingyesterday.core.meal.MealEntry
+import com.jumincho.beatingyesterday.core.meal.MealType
+import com.jumincho.beatingyesterday.core.profile.ActivityLevel
+import com.jumincho.beatingyesterday.core.profile.Sex
+import com.jumincho.beatingyesterday.core.profile.UserProfile
 import com.jumincho.beatingyesterday.core.testing.FakeFocusSessionRepository
 import com.jumincho.beatingyesterday.core.testing.FakeMealRepository
 import com.jumincho.beatingyesterday.core.testing.FakeProfileRepository
 import com.jumincho.beatingyesterday.core.testing.FakeTodoRepository
+import com.jumincho.beatingyesterday.core.todo.TodoItem
 import com.jumincho.beatingyesterday.testing.MainDispatcherExtension
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow

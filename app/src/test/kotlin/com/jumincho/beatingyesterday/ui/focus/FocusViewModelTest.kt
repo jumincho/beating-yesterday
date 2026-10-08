@@ -1,11 +1,11 @@
 package com.jumincho.beatingyesterday.ui.focus
 
-import com.jumincho.beatingyesterday.core.model.FocusSession
+import com.jumincho.beatingyesterday.core.focus.FocusSession
+import com.jumincho.beatingyesterday.core.focus.FocusTimer
+import com.jumincho.beatingyesterday.core.focus.TimerMode
 import com.jumincho.beatingyesterday.core.testing.FakeFocusSessionRepository
 import com.jumincho.beatingyesterday.core.testing.InMemoryTimerStateStore
 import com.jumincho.beatingyesterday.core.testing.MutableClock
-import com.jumincho.beatingyesterday.core.timer.FocusTimer
-import com.jumincho.beatingyesterday.core.timer.TimerMode
 import com.jumincho.beatingyesterday.testing.MainDispatcherExtension
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -2,16 +2,16 @@ package com.jumincho.beatingyesterday.ui
 
 import com.jumincho.beatingyesterday.core.contest.DailyTotals
 import com.jumincho.beatingyesterday.core.contest.Scoreboard
+import com.jumincho.beatingyesterday.core.focus.FocusSession
+import com.jumincho.beatingyesterday.core.focus.TimerMode
 import com.jumincho.beatingyesterday.core.health.HealthCalculator
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.FocusSession
-import com.jumincho.beatingyesterday.core.model.MealEntry
-import com.jumincho.beatingyesterday.core.model.MealType
-import com.jumincho.beatingyesterday.core.model.Sex
-import com.jumincho.beatingyesterday.core.model.TodoItem
-import com.jumincho.beatingyesterday.core.model.UserProfile
+import com.jumincho.beatingyesterday.core.meal.MealEntry
+import com.jumincho.beatingyesterday.core.meal.MealType
+import com.jumincho.beatingyesterday.core.profile.ActivityLevel
 import com.jumincho.beatingyesterday.core.profile.ProfileDraft
-import com.jumincho.beatingyesterday.core.timer.TimerMode
+import com.jumincho.beatingyesterday.core.profile.Sex
+import com.jumincho.beatingyesterday.core.profile.UserProfile
+import com.jumincho.beatingyesterday.core.todo.TodoItem
 import com.jumincho.beatingyesterday.ui.diet.DietUiState
 import com.jumincho.beatingyesterday.ui.diet.MealSection
 import com.jumincho.beatingyesterday.ui.focus.FocusUiState

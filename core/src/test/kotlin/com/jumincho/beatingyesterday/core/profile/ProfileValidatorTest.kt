@@ -1,8 +1,5 @@
 package com.jumincho.beatingyesterday.core.profile
 
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.Sex
-import com.jumincho.beatingyesterday.core.model.UserProfile
 import com.jumincho.beatingyesterday.core.validation.FieldError
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test

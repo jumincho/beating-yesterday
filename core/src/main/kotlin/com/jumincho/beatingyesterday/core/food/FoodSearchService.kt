@@ -1,13 +1,10 @@
 package com.jumincho.beatingyesterday.core.food
 
-/**
- * A food from the nutrition database.
- *
- * @property kcalPerServing energy per serving, or `null` when the database has no value.
- * @property servingSize the serving size exactly as the database reports it, if any.
- * @property maker the manufacturer, if any.
- */
-data class FoodItem(val name: String, val kcalPerServing: Double?, val servingSize: String?, val maker: String?)
+/** Looks up calories by food name. */
+fun interface FoodSearchService {
+    /** Searches for foods whose name contains [query], which must not be blank. */
+    suspend fun search(query: String): FoodSearchResult
+}
 
 /** Outcome of a [FoodSearchService.search]. */
 sealed interface FoodSearchResult {
@@ -36,8 +33,11 @@ sealed interface FoodSearchError {
     data object InvalidResponse : FoodSearchError
 }
 
-/** Looks up calories by food name. */
-fun interface FoodSearchService {
-    /** Searches for foods whose name contains [query], which must not be blank. */
-    suspend fun search(query: String): FoodSearchResult
-}
+/**
+ * A food from the nutrition database.
+ *
+ * @property kcalPerServing energy per serving, or `null` when the database has no value.
+ * @property servingSize the serving size exactly as the database reports it, if any.
+ * @property maker the manufacturer, if any.
+ */
+data class FoodItem(val name: String, val kcalPerServing: Double?, val servingSize: String?, val maker: String?)

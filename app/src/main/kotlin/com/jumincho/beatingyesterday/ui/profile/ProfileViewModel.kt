@@ -2,15 +2,15 @@ package com.jumincho.beatingyesterday.ui.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jumincho.beatingyesterday.core.data.ProfileRepository
 import com.jumincho.beatingyesterday.core.health.HealthCalculator
 import com.jumincho.beatingyesterday.core.health.HealthMetrics
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.Sex
+import com.jumincho.beatingyesterday.core.profile.ActivityLevel
 import com.jumincho.beatingyesterday.core.profile.ProfileDraft
 import com.jumincho.beatingyesterday.core.profile.ProfileField
+import com.jumincho.beatingyesterday.core.profile.ProfileRepository
 import com.jumincho.beatingyesterday.core.profile.ProfileValidationResult
 import com.jumincho.beatingyesterday.core.profile.ProfileValidator
+import com.jumincho.beatingyesterday.core.profile.Sex
 import com.jumincho.beatingyesterday.core.time.today
 import com.jumincho.beatingyesterday.core.validation.FieldError
 import kotlinx.coroutines.flow.MutableStateFlow

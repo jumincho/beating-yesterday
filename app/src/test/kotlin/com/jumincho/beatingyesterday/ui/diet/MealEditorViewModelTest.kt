@@ -4,8 +4,8 @@ import com.jumincho.beatingyesterday.core.food.FoodItem
 import com.jumincho.beatingyesterday.core.food.FoodSearchError
 import com.jumincho.beatingyesterday.core.food.FoodSearchResult
 import com.jumincho.beatingyesterday.core.food.FoodSearchService
-import com.jumincho.beatingyesterday.core.model.MealEntry
-import com.jumincho.beatingyesterday.core.model.MealType
+import com.jumincho.beatingyesterday.core.meal.MealEntry
+import com.jumincho.beatingyesterday.core.meal.MealType
 import com.jumincho.beatingyesterday.core.testing.FakeFoodSearchService
 import com.jumincho.beatingyesterday.core.testing.FakeMealRepository
 import com.jumincho.beatingyesterday.core.validation.FieldError

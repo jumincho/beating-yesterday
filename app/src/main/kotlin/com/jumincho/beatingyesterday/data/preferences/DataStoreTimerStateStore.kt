@@ -7,9 +7,9 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.jumincho.beatingyesterday.core.timer.FocusTimerState
-import com.jumincho.beatingyesterday.core.timer.TimerMode
-import com.jumincho.beatingyesterday.core.timer.TimerStateStore
+import com.jumincho.beatingyesterday.core.focus.FocusTimerState
+import com.jumincho.beatingyesterday.core.focus.TimerMode
+import com.jumincho.beatingyesterday.core.focus.TimerStateStore
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import java.io.IOException

@@ -1,11 +1,11 @@
 package com.jumincho.beatingyesterday.ui.diet
 
 import com.jumincho.beatingyesterday.core.health.HealthCalculator
-import com.jumincho.beatingyesterday.core.model.ActivityLevel
-import com.jumincho.beatingyesterday.core.model.MealEntry
-import com.jumincho.beatingyesterday.core.model.MealType
-import com.jumincho.beatingyesterday.core.model.Sex
-import com.jumincho.beatingyesterday.core.model.UserProfile
+import com.jumincho.beatingyesterday.core.meal.MealEntry
+import com.jumincho.beatingyesterday.core.meal.MealType
+import com.jumincho.beatingyesterday.core.profile.ActivityLevel
+import com.jumincho.beatingyesterday.core.profile.Sex
+import com.jumincho.beatingyesterday.core.profile.UserProfile
 import com.jumincho.beatingyesterday.core.testing.FakeMealRepository
 import com.jumincho.beatingyesterday.core.testing.FakeProfileRepository
 import com.jumincho.beatingyesterday.core.testing.MutableClock

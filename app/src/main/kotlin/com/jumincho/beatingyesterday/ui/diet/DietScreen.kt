@@ -44,8 +44,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.jumincho.beatingyesterday.R
 import com.jumincho.beatingyesterday.core.health.BmiCategory
 import com.jumincho.beatingyesterday.core.health.HealthMetrics
-import com.jumincho.beatingyesterday.core.model.MealEntry
-import com.jumincho.beatingyesterday.core.model.MealType
+import com.jumincho.beatingyesterday.core.meal.MealEntry
+import com.jumincho.beatingyesterday.core.meal.MealType
 import com.jumincho.beatingyesterday.ui.AppViewModelProvider
 import com.jumincho.beatingyesterday.ui.components.LoadingState
 import com.jumincho.beatingyesterday.ui.components.SectionHeader

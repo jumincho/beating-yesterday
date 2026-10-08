@@ -1,7 +1,7 @@
 package com.jumincho.beatingyesterday.data
 
-import com.jumincho.beatingyesterday.core.data.MealRepository
-import com.jumincho.beatingyesterday.core.model.MealEntry
+import com.jumincho.beatingyesterday.core.meal.MealEntry
+import com.jumincho.beatingyesterday.core.meal.MealRepository
 import com.jumincho.beatingyesterday.data.local.MealDao
 import com.jumincho.beatingyesterday.data.local.MealEntity
 import kotlinx.coroutines.flow.Flow
