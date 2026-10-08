@@ -119,13 +119,12 @@ class FocusTimerTest {
         assertEquals(emptyList<FocusSession>(), sessions.all)
 
         elapse(1.minutes)
-        val expected =
-            FocusSession(
-                date = september23,
-                startedAt = startedAt,
-                endedAt = startedAt.plus(25.minutes),
-                duration = 25.minutes,
-            )
+        val expected = FocusSession(
+            date = september23,
+            startedAt = startedAt,
+            endedAt = startedAt.plus(25.minutes),
+            duration = 25.minutes,
+        )
         assertEquals(listOf(expected.copy(id = 1)), sessions.all)
         assertEquals(listOf(expected), completed)
         assertEquals(FocusTimerState.Idle, timer.current())

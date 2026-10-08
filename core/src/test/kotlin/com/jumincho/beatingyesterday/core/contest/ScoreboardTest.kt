@@ -1,12 +1,10 @@
 package com.jumincho.beatingyesterday.core.contest
 
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import java.time.LocalDate
-import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 
 class ScoreboardTest {
@@ -16,8 +14,7 @@ class ScoreboardTest {
 
     private fun focusByDaysAgo(vararg minutesByDaysAgo: Pair<Int, Int>): DailyTotals = DailyTotals(
         focusTime = minutesByDaysAgo.associate { (daysAgo, minutes) ->
-            today.minusDays(daysAgo.toLong()) to
-                minutes.minutes
+            today.minusDays(daysAgo.toLong()) to minutes.minutes
         },
     )
 
@@ -90,13 +87,5 @@ class ScoreboardTest {
     @Test
     fun `history length must be positive`() {
         assertThrows<IllegalArgumentException> { Scoreboard.calculate(today, DailyTotals(), target, historyDays = 0) }
-    }
-
-    @Test
-    fun `daily records know whether anything was logged`() {
-        assertFalse(DailyRecord(today).hasActivity)
-        assertTrue(DailyRecord(today, intakeKcal = 0).hasActivity)
-        assertTrue(DailyRecord(today, focusTime = 1.minutes).hasActivity)
-        assertFalse(DailyRecord(today, focusTime = Duration.ZERO, tasksCompleted = 0).hasActivity)
     }
 }

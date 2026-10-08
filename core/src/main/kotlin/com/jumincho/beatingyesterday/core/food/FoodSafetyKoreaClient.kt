@@ -89,7 +89,7 @@ class FoodSafetyKoreaClient(
         val DEFAULT_BASE_URL: HttpUrl = "https://openapi.foodsafetykorea.go.kr/api/".toHttpUrl()
 
         /** Service id of the food nutrition database. */
-        const val SERVICE_ID = "I2790"
+        private const val SERVICE_ID = "I2790"
 
         /** Default number of results requested per search. */
         const val DEFAULT_PAGE_SIZE = 20
@@ -98,7 +98,7 @@ class FoodSafetyKoreaClient(
         const val MAX_PAGE_SIZE = 100
 
         /** An [OkHttpClient] with timeouts suited to an interactive search. */
-        fun defaultHttpClient(): OkHttpClient = OkHttpClient.Builder()
+        private fun defaultHttpClient(): OkHttpClient = OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .callTimeout(20, TimeUnit.SECONDS)

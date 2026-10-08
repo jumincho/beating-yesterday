@@ -6,10 +6,12 @@ import java.time.LocalDate
 data class DayResult(val date: LocalDate, val verdict: Verdict)
 
 /**
- * Everything the Home screen shows.
+ * Where today stands: its contest against yesterday, the winning streak and the recent results.
  *
  * @property today today's contest against yesterday; still in progress until midnight.
- * @property streakDays consecutive days that beat the day before them (see [Scoreboard.streak]).
+ * @property streakDays the number of consecutive days, ending today, that each beat the day before.
+ * Today is still being played: it extends the streak as soon as it is winning, but it cannot break
+ * the streak before it is over, so while today is not (yet) a win the streak ends yesterday.
  * @property recentDays one result per day for the last few days, oldest first, ending today.
  */
 data class Scoreboard(val today: ContestResult, val streakDays: Int, val recentDays: List<DayResult>) {
@@ -35,14 +37,7 @@ data class Scoreboard(val today: ContestResult, val streakDays: Int, val recentD
             )
         }
 
-        /**
-         * Number of consecutive days, ending today, that each won against the day before.
-         *
-         * Today is still being played: it extends the streak as soon as it is winning, but it
-         * cannot break the streak before it is over. So when today is not (yet) a win, the streak
-         * is counted up to yesterday instead.
-         */
-        fun streak(today: LocalDate, totals: DailyTotals, dailyTargetKcal: Int?): Int {
+        private fun streak(today: LocalDate, totals: DailyTotals, dailyTargetKcal: Int?): Int {
             val firstDate = totals.firstDate ?: return 0
             var day = if (judgeDay(today, totals, dailyTargetKcal).verdict == Verdict.WIN) {
                 today

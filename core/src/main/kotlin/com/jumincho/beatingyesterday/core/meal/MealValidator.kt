@@ -17,7 +17,10 @@ sealed interface MealValidationResult {
 
 /** Validates the meal editor form. Decimal calories are accepted and rounded to whole kcal. */
 object MealValidator {
+    /** Longest meal name accepted, in characters. */
     const val NAME_MAX_LENGTH = 60
+
+    /** Most calories a single meal may have. */
     const val MAX_KCAL = 5_000
 
     /** Validates a meal [name] and its calories typed as [kcal]. */

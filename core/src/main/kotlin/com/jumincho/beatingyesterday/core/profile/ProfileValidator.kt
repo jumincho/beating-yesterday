@@ -47,12 +47,25 @@ sealed interface ProfileValidationResult {
  * Mifflin–St Jeor equation was derived from adults, so ages outside 14–100 are rejected.
  */
 object ProfileValidator {
+    /** Longest name accepted, in characters. */
     const val NAME_MAX_LENGTH = 30
+
+    /** Youngest supported age, in years. */
     const val MIN_AGE = 14
+
+    /** Oldest supported age, in years. */
     const val MAX_AGE = 100
+
+    /** Smallest supported height. */
     const val MIN_HEIGHT_CM = 100
+
+    /** Largest supported height. */
     const val MAX_HEIGHT_CM = 250
+
+    /** Lowest supported weight. */
     const val MIN_WEIGHT_KG = 30
+
+    /** Highest supported weight. */
     const val MAX_WEIGHT_KG = 300
 
     /** Validates [draft], using [today] to work out the allowed birth years. */

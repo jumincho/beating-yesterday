@@ -66,7 +66,7 @@ object HealthCalculator {
         basalMetabolicRate * activityLevel.multiplier
 
     /** Calories added to (or removed from) TDEE for a [category]. */
-    fun calorieAdjustment(category: BmiCategory): Int = when (category) {
+    private fun calorieAdjustment(category: BmiCategory): Int = when (category) {
         BmiCategory.UNDERWEIGHT -> 300
         BmiCategory.NORMAL -> 0
         BmiCategory.OVERWEIGHT -> -300
@@ -74,7 +74,7 @@ object HealthCalculator {
     }
 
     /** The floor applied to the daily target for [sex]. */
-    fun minimumTarget(sex: Sex): Int = when (sex) {
+    private fun minimumTarget(sex: Sex): Int = when (sex) {
         Sex.MALE -> MIN_TARGET_KCAL_MALE
         Sex.FEMALE -> MIN_TARGET_KCAL_FEMALE
     }

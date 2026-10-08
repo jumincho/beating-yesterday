@@ -76,31 +76,34 @@ internal object I2790ResponseParser {
 
     @Serializable
     private class ServiceBody(
-        @SerialName("total_count") @Serializable(with = StringOrNumberSerializer::class) val totalCount: String? = null,
+        @SerialName("total_count") val totalCount: StringOrNumber? = null,
         @SerialName("row") val rows: List<Row> = emptyList(),
         @SerialName("RESULT") val result: ResultBody? = null,
     )
 
     @Serializable
     private class Row(
-        @SerialName("DESC_KOR") @Serializable(with = StringOrNumberSerializer::class) val name: String? = null,
-        @SerialName(
-            "SERVING_SIZE",
-        ) @Serializable(with = StringOrNumberSerializer::class) val servingSize: String? = null,
-        @SerialName("NUTR_CONT1") @Serializable(with = StringOrNumberSerializer::class) val kcal: String? = null,
-        @SerialName("MAKER_NAME") @Serializable(with = StringOrNumberSerializer::class) val maker: String? = null,
+        @SerialName("DESC_KOR") val name: StringOrNumber? = null,
+        @SerialName("SERVING_SIZE") val servingSize: StringOrNumber? = null,
+        @SerialName("NUTR_CONT1") val kcal: StringOrNumber? = null,
+        @SerialName("MAKER_NAME") val maker: StringOrNumber? = null,
     )
 
     @Serializable
     private class ResultBody(@SerialName("CODE") val code: String, @SerialName("MSG") val message: String? = null)
+}
 
-    /** Accepts a JSON string or number and keeps its textual content. */
-    private object StringOrNumberSerializer : KSerializer<String> {
-        override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("StringOrNumber", PrimitiveKind.STRING)
+/** Text that the API sends either as a JSON string or as a bare number. */
+private typealias StringOrNumber =
+    @Serializable(with = StringOrNumberSerializer::class)
+    String
 
-        override fun deserialize(decoder: Decoder): String =
-            (decoder as? JsonDecoder)?.decodeJsonElement()?.jsonPrimitive?.content ?: decoder.decodeString()
+/** Accepts a JSON string or number and keeps its textual content. */
+private object StringOrNumberSerializer : KSerializer<String> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("StringOrNumber", PrimitiveKind.STRING)
 
-        override fun serialize(encoder: Encoder, value: String) = encoder.encodeString(value)
-    }
+    override fun deserialize(decoder: Decoder): String =
+        (decoder as? JsonDecoder)?.decodeJsonElement()?.jsonPrimitive?.content ?: decoder.decodeString()
+
+    override fun serialize(encoder: Encoder, value: String) = encoder.encodeString(value)
 }
