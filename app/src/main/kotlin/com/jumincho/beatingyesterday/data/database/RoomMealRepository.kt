@@ -1,9 +1,7 @@
-package com.jumincho.beatingyesterday.data
+package com.jumincho.beatingyesterday.data.database
 
 import com.jumincho.beatingyesterday.core.meal.MealEntry
 import com.jumincho.beatingyesterday.core.meal.MealRepository
-import com.jumincho.beatingyesterday.data.local.MealDao
-import com.jumincho.beatingyesterday.data.local.MealEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -20,12 +18,14 @@ class RoomMealRepository(private val dao: MealDao) : MealRepository {
     override suspend fun getMeal(id: Long): MealEntry? = dao.findById(id)?.toModel()
 
     override suspend fun saveMeal(meal: MealEntry) {
-        dao.upsert(MealEntity(meal.id, meal.date, meal.type, meal.name, meal.kcal))
+        dao.upsert(meal.toEntity())
     }
 
     override suspend fun deleteMeal(id: Long) {
         dao.deleteById(id)
     }
 
-    private fun MealEntity.toModel() = MealEntry(id, date, type, name, kcal)
+    private fun MealEntity.toModel() = MealEntry(id = id, date = date, type = type, name = name, kcal = kcal)
+
+    private fun MealEntry.toEntity() = MealEntity(id = id, date = date, type = type, name = name, kcal = kcal)
 }

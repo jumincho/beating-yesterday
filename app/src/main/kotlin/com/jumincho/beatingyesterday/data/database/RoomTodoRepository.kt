@@ -1,9 +1,7 @@
-package com.jumincho.beatingyesterday.data
+package com.jumincho.beatingyesterday.data.database
 
 import com.jumincho.beatingyesterday.core.todo.TodoItem
 import com.jumincho.beatingyesterday.core.todo.TodoRepository
-import com.jumincho.beatingyesterday.data.local.TodoDao
-import com.jumincho.beatingyesterday.data.local.TodoEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -18,7 +16,7 @@ class RoomTodoRepository(private val dao: TodoDao) : TodoRepository {
         dao.observeDailyCompletions().map { rows -> rows.associate { it.date to it.count } }
 
     override suspend fun saveTodo(item: TodoItem) {
-        dao.upsert(TodoEntity(item.id, item.title, item.createdOn, item.completedOn))
+        dao.upsert(item.toEntity())
     }
 
     override suspend fun setCompleted(id: Long, completedOn: LocalDate?) {
@@ -29,5 +27,9 @@ class RoomTodoRepository(private val dao: TodoDao) : TodoRepository {
         dao.deleteById(id)
     }
 
-    private fun TodoEntity.toModel() = TodoItem(id, title, createdOn, completedOn)
+    private fun TodoEntity.toModel() =
+        TodoItem(id = id, title = title, createdOn = createdOn, completedOn = completedOn)
+
+    private fun TodoItem.toEntity() =
+        TodoEntity(id = id, title = title, createdOn = createdOn, completedOn = completedOn)
 }

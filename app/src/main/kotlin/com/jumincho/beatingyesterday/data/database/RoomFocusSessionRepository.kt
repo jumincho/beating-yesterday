@@ -1,9 +1,7 @@
-package com.jumincho.beatingyesterday.data
+package com.jumincho.beatingyesterday.data.database
 
 import com.jumincho.beatingyesterday.core.focus.FocusSession
 import com.jumincho.beatingyesterday.core.focus.FocusSessionRepository
-import com.jumincho.beatingyesterday.data.local.FocusSessionDao
-import com.jumincho.beatingyesterday.data.local.FocusSessionEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -20,20 +18,26 @@ class RoomFocusSessionRepository(private val dao: FocusSessionDao) : FocusSessio
         dao.observeDailyTotals().map { rows -> rows.associate { it.date to it.totalMillis.milliseconds } }
 
     override suspend fun saveSession(session: FocusSession) {
-        dao.upsert(
-            FocusSessionEntity(
-                id = session.id,
-                date = session.date,
-                startedAt = session.startedAt,
-                endedAt = session.endedAt,
-                durationMillis = session.duration.inWholeMilliseconds,
-            ),
-        )
+        dao.upsert(session.toEntity())
     }
 
     override suspend fun deleteSession(id: Long) {
         dao.deleteById(id)
     }
 
-    private fun FocusSessionEntity.toModel() = FocusSession(id, date, startedAt, endedAt, durationMillis.milliseconds)
+    private fun FocusSessionEntity.toModel() = FocusSession(
+        id = id,
+        date = date,
+        startedAt = startedAt,
+        endedAt = endedAt,
+        duration = durationMillis.milliseconds,
+    )
+
+    private fun FocusSession.toEntity() = FocusSessionEntity(
+        id = id,
+        date = date,
+        startedAt = startedAt,
+        endedAt = endedAt,
+        durationMillis = duration.inWholeMilliseconds,
+    )
 }

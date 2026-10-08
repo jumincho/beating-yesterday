@@ -1,5 +1,6 @@
 package com.jumincho.beatingyesterday.data.preferences
 
+import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
@@ -7,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
 import com.jumincho.beatingyesterday.core.focus.FocusTimerState
 import com.jumincho.beatingyesterday.core.focus.TimerMode
 import com.jumincho.beatingyesterday.core.focus.TimerStateStore
@@ -15,6 +17,9 @@ import kotlinx.coroutines.flow.first
 import java.io.IOException
 import java.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
+
+/** The Preferences DataStore that holds a running or paused focus session. */
+internal val Context.focusTimerDataStore: DataStore<Preferences> by preferencesDataStore(name = "focus_timer")
 
 /** [TimerStateStore] backed by a Preferences DataStore, so a session survives process death. */
 class DataStoreTimerStateStore(private val dataStore: DataStore<Preferences>) : TimerStateStore {

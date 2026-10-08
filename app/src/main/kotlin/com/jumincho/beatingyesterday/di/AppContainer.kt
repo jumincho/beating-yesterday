@@ -11,10 +11,10 @@ import com.jumincho.beatingyesterday.core.profile.ProfileRepository
 import com.jumincho.beatingyesterday.core.time.DeviceClock
 import com.jumincho.beatingyesterday.core.time.observeToday
 import com.jumincho.beatingyesterday.core.todo.TodoRepository
-import com.jumincho.beatingyesterday.data.RoomFocusSessionRepository
-import com.jumincho.beatingyesterday.data.RoomMealRepository
-import com.jumincho.beatingyesterday.data.RoomTodoRepository
-import com.jumincho.beatingyesterday.data.local.AppDatabase
+import com.jumincho.beatingyesterday.data.database.AppDatabase
+import com.jumincho.beatingyesterday.data.database.RoomFocusSessionRepository
+import com.jumincho.beatingyesterday.data.database.RoomMealRepository
+import com.jumincho.beatingyesterday.data.database.RoomTodoRepository
 import com.jumincho.beatingyesterday.data.preferences.DataStoreProfileRepository
 import com.jumincho.beatingyesterday.data.preferences.DataStoreTimerStateStore
 import com.jumincho.beatingyesterday.data.preferences.focusTimerDataStore

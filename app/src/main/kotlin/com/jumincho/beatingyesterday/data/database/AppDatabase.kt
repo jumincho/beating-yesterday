@@ -1,4 +1,4 @@
-package com.jumincho.beatingyesterday.data.local
+package com.jumincho.beatingyesterday.data.database
 
 import android.content.Context
 import androidx.room.Database
