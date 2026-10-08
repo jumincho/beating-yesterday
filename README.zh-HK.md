@@ -1,6 +1,6 @@
 <div align="center">
 
-🇺🇸 [English](README.md) | 🇨🇳 [简体中文](README.zh-CN.md) | 🇭🇰 **繁體中文** | 🇯🇵 [日本語](README.ja.md) | 🇰🇷 [한국어](README.ko.md)
+🇺🇸 [English](README.md) | 🇰🇷 [한국어](README.ko.md) | 🇨🇳 [简体中文](README.zh-CN.md) | 🇭🇰 **繁體中文** | 🇯🇵 [日本語](README.ja.md)
 
 # Beating Yesterday
 
@@ -36,7 +36,7 @@
 - **主頁計分板**：逐個回合比較今日與昨日，並顯示判定結果、連勝紀錄及過去 7 日的紀錄。日期會在本地時間午夜自動轉換。
 - **Material 3 介面**：支援 Android 12 或以上版本的動態配色、淺色及深色主題、無邊框版面、英文及韓文翻譯，以及供螢幕閱讀器讀取的標籤和標題。
 
-所有數據都只會儲存在裝置上。唯一的網絡請求是可選的食物查詢。
+所有數據都儲存在裝置上，並會包含在 Android 的備份之中。應用程式唯一會發出的網絡請求是可選的食物查詢。
 
 ## 計分方式
 
@@ -44,12 +44,12 @@
 
 | 數值 | 公式 |
 | --- | --- |
-| BMI | weight (kg) ÷ height (m)²，四捨五入至小數點後一位 |
-| 基礎代謝率（Mifflin–St Jeor） | 10 × weight + 6.25 × height − 5 × age **+ 5**（男性）或 **− 161**（女性） |
-| 每日能量消耗（TDEE） | BMR × activity factor（活動係數）：1.2 · 1.375 · 1.55 · 1.725 · 1.9（久坐 → 非常活躍） |
-| 每日卡路里目標 | TDEE + adjustment for the BMI category（按 BMI 類別的調整值），但不會低於 1,500 kcal（男性）或 1,200 kcal（女性） |
+| BMI | 體重 (kg) ÷ 身高 (m)²，四捨五入至小數點後一位 |
+| 基礎代謝率（Mifflin–St Jeor） | 10 × 體重 + 6.25 × 身高 − 5 × 年齡 **+ 5**（男性）或 **− 161**（女性） |
+| 每日能量消耗（TDEE） | BMR × 活動係數：1.2 · 1.375 · 1.55 · 1.725 · 1.9（久坐 → 非常活躍） |
+| 每日卡路里目標 | TDEE + 按 BMI 類別的調整值，但不會低於 1,500 kcal（男性）或 1,200 kcal（女性） |
 
-年齡以當前年份減去出生年份估算。BMI 類別採用韓國肥胖學會（Korean Society for the Study of Obesity）亦有採用的亞太區分界值：
+年齡以當前年份減去出生年份估算。BMI 類別使用韓國肥胖學會（Korean Society for the Study of Obesity）亦有採用的亞太區分界值：
 
 | BMI (kg/m²) | 類別 | 目標調整值 |
 | --- | --- | ---: |
@@ -109,8 +109,8 @@ flowchart LR
     di -. wires .-> vm
 ```
 
-- **`:core`** 包含所有可以在一般 JVM 上測試的部分：領域模型、健康計算器、個人資料及餐點驗證、對決及連勝引擎、專注計時器的狀態機及控制器、儲存庫介面，以及 `I2790` API 客戶端。它不依賴 AndroidX，並提供測試夾具（fake 物件及可控制的時鐘），讓應用程式的測試重用。
-- **`:app`** 包含 Compose 介面、每個畫面各一個的 ViewModel（以 `StateFlow` 公開不可變的 UI 狀態）、以 Room 及 DataStore 實作的儲存庫、類型安全的 Navigation Compose 路由，以及在 `Application` 中建立的小型 `AppContainer`。
+- **`:core`** 包含所有可以在一般 JVM 上測試的部分，並按功能分成不同的套件：領域模型及其儲存庫介面、個人資料及餐點驗證、健康計算器、對決及連勝引擎、專注計時器的狀態機及控制器，以及 `I2790` API 客戶端。它不依賴 AndroidX，並提供測試夾具（fake 物件及可控制的時鐘），讓應用程式的測試重用。
+- **`:app`** 包含按功能分成套件的 Compose 介面、每個畫面各一個的 ViewModel（以 `StateFlow` 公開不可變的 UI 狀態）、以 Room 及 DataStore 實作的儲存庫、類型安全的 Navigation Compose 路由，以及在 `Application` 中建立的小型 `AppContainer`。
 - 時間來自注入的 `java.time.Clock`，令日子的分界既可測試，又以本地時間為準。
 
 ## 技術棧
@@ -136,7 +136,9 @@ beating-yesterday/
 │   ├── schemas/                          匯出的 Room 數據庫結構，供日後遷移之用
 │   └── src/
 │       ├── main/kotlin/com/jumincho/beatingyesterday/
-│       │   ├── data/                     Room 數據庫、DataStore、儲存庫實作
+│       │   ├── data/
+│       │   │   ├── database/             Room 數據庫、實體、DAO 及儲存庫
+│       │   │   └── preferences/          個人資料及計時器的 DataStore 儲存庫
 │       │   ├── di/                       AppContainer（手動依賴注入）
 │       │   └── ui/                       畫面及 ViewModel
 │       │       ├── home/  diet/  focus/  tasks/  profile/
@@ -147,13 +149,12 @@ beating-yesterday/
 │   └── src/
 │       ├── main/kotlin/com/jumincho/beatingyesterday/core/
 │       │   ├── contest/                  回合、判定、連勝、最近數日的結果
-│       │   ├── data/                     儲存庫介面
+│       │   ├── focus/                    專注時段、計時器狀態機及控制器
 │       │   ├── food/                     Food Safety Korea I2790 客戶端
 │       │   ├── health/                   BMI、BMR、TDEE、卡路里目標
-│       │   ├── meal/  profile/  validation/
-│       │   ├── model/                    領域模型
+│       │   ├── meal/  profile/  todo/    模型、儲存庫介面及表格驗證
 │       │   ├── time/                     裝置時鐘及日期轉換
-│       │   └── timer/                    專注計時器狀態機及控制器
+│       │   └── validation/               表格欄位錯誤
 │       ├── test/                         單元測試
 │       └── testFixtures/                 與應用程式測試共用的 fake 物件
 ├── docs/

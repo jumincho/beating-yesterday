@@ -1,6 +1,6 @@
 <div align="center">
 
-🇺🇸 [English](README.md) | 🇨🇳 [简体中文](README.zh-CN.md) | 🇭🇰 [繁體中文](README.zh-HK.md) | 🇯🇵 [日本語](README.ja.md) | 🇰🇷 **한국어**
+🇺🇸 [English](README.md) | 🇰🇷 **한국어** | 🇨🇳 [简体中文](README.zh-CN.md) | 🇭🇰 [繁體中文](README.zh-HK.md) | 🇯🇵 [日本語](README.ja.md)
 
 # Beating Yesterday
 
@@ -52,7 +52,8 @@
 - **Material 3 UI** — Android 12 이상의 동적 색상, 라이트·다크 테마, 엣지 투 엣지 레이아웃, 영어·한국어
   번역, 스크린 리더용 레이블과 제목을 지원합니다.
 
-모든 데이터는 기기에만 저장됩니다. 네트워크 요청은 선택 사항인 음식 검색뿐입니다.
+모든 데이터는 기기에 저장되며 Android 백업에도 포함됩니다. 앱이 보내는 네트워크 요청은 선택 사항인
+음식 검색뿐입니다.
 
 ## 점수 계산 방식
 
@@ -60,10 +61,10 @@
 
 | 항목 | 공식 |
 | --- | --- |
-| BMI | weight (kg) ÷ height (m)², 소수점 첫째 자리까지 반올림 |
-| 기초대사량(Mifflin–St Jeor) | 10 × weight + 6.25 × height − 5 × age **+ 5**(남성) 또는 **− 161**(여성) |
-| 하루 에너지 소비량(TDEE) | BMR × activity factor(활동 계수): 1.2 · 1.375 · 1.55 · 1.725 · 1.9(거의 활동하지 않음 → 매우 활발한 활동) |
-| 하루 목표 칼로리 | TDEE + adjustment for the BMI category(BMI 분류별 조정값), 단 1,500 kcal(남성) 또는 1,200 kcal(여성) 밑으로는 내려가지 않음 |
+| BMI | 체중(kg) ÷ 키(m)², 소수점 첫째 자리까지 반올림 |
+| 기초대사량(Mifflin–St Jeor) | 10 × 체중 + 6.25 × 키 − 5 × 나이 **+ 5**(남성) 또는 **− 161**(여성) |
+| 하루 에너지 소비량(TDEE) | BMR × 활동 계수: 1.2 · 1.375 · 1.55 · 1.725 · 1.9(거의 활동하지 않음 → 매우 활발한 활동) |
+| 하루 목표 칼로리 | TDEE + BMI 분류별 조정값, 단 1,500 kcal(남성) 또는 1,200 kcal(여성) 밑으로는 내려가지 않음 |
 
 나이는 현재 연도에서 출생 연도를 뺀 값으로 근사합니다. BMI 분류에는 대한비만학회도 사용하는
 아시아·태평양 기준을 적용합니다.
@@ -128,13 +129,13 @@ flowchart LR
     di -. wires .-> vm
 ```
 
-- **`:core`** 모듈에는 일반 JVM에서 테스트할 수 있는 모든 것이 들어 있습니다. 도메인 모델, 건강 수치
-  계산기, 프로필·식사 유효성 검사, 대결·연승 엔진, 집중 타이머의 상태 머신과 컨트롤러, 저장소 인터페이스,
-  `I2790` API 클라이언트가 여기에 속합니다. AndroidX 의존성이 없으며, 앱 테스트에서도 재사용하는 테스트
-  픽스처(페이크와 제어 가능한 시계)를 함께 제공합니다.
-- **`:app`** 모듈에는 Compose UI, 화면마다 하나씩 두어 불변 UI 상태를 `StateFlow`로 노출하는
-  ViewModel, Room과 DataStore로 구현한 저장소, 타입 안전한 Navigation Compose 경로, 그리고
-  `Application`에서 만드는 작은 `AppContainer`가 들어 있습니다.
+- **`:core`** 모듈에는 일반 JVM에서 테스트할 수 있는 모든 것이 기능별 패키지로 나뉘어 들어 있습니다.
+  도메인 모델과 그 저장소 인터페이스, 프로필·식사 유효성 검사, 건강 수치 계산기, 대결·연승 엔진, 집중
+  타이머의 상태 머신과 컨트롤러, `I2790` API 클라이언트가 여기에 속합니다. AndroidX 의존성이 없으며, 앱
+  테스트에서도 재사용하는 테스트 픽스처(페이크와 제어 가능한 시계)를 함께 제공합니다.
+- **`:app`** 모듈에는 기능별 패키지로 나뉜 Compose UI, 화면마다 하나씩 두어 불변 UI 상태를
+  `StateFlow`로 노출하는 ViewModel, Room과 DataStore로 구현한 저장소, 타입 안전한 Navigation Compose
+  경로, 그리고 `Application`에서 만드는 작은 `AppContainer`가 들어 있습니다.
 - 시간은 주입된 `java.time.Clock`에서 가져오므로, 날짜 경계를 테스트할 수 있고 현지 시각 기준으로 유지할
   수 있습니다.
 
@@ -161,7 +162,9 @@ beating-yesterday/
 │   ├── schemas/                          내보낸 Room 스키마(향후 마이그레이션용)
 │   └── src/
 │       ├── main/kotlin/com/jumincho/beatingyesterday/
-│       │   ├── data/                     Room 데이터베이스, DataStore, 저장소 구현
+│       │   ├── data/
+│       │   │   ├── database/             Room 데이터베이스, 엔티티, DAO, 저장소
+│       │   │   └── preferences/          프로필과 타이머의 DataStore 저장소
 │       │   ├── di/                       AppContainer(수동 의존성 주입)
 │       │   └── ui/                       화면과 ViewModel
 │       │       ├── home/  diet/  focus/  tasks/  profile/
@@ -172,13 +175,12 @@ beating-yesterday/
 │   └── src/
 │       ├── main/kotlin/com/jumincho/beatingyesterday/core/
 │       │   ├── contest/                  라운드, 판정, 연승, 최근 날짜별 결과
-│       │   ├── data/                     저장소 인터페이스
+│       │   ├── focus/                    집중 세션, 타이머 상태 머신과 컨트롤러
 │       │   ├── food/                     식품안전나라 I2790 클라이언트
 │       │   ├── health/                   BMI, BMR, TDEE, 목표 칼로리
-│       │   ├── meal/  profile/  validation/
-│       │   ├── model/                    도메인 모델
+│       │   ├── meal/  profile/  todo/    모델, 저장소 인터페이스, 입력값 검증
 │       │   ├── time/                     기기 시계와 날짜 전환
-│       │   └── timer/                    집중 타이머 상태 머신과 컨트롤러
+│       │   └── validation/               입력 필드 오류
 │       ├── test/                         단위 테스트
 │       └── testFixtures/                 앱 테스트와 공유하는 페이크
 ├── docs/

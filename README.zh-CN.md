@@ -1,6 +1,6 @@
 <div align="center">
 
-🇺🇸 [English](README.md) | 🇨🇳 **简体中文** | 🇭🇰 [繁體中文](README.zh-HK.md) | 🇯🇵 [日本語](README.ja.md) | 🇰🇷 [한국어](README.ko.md)
+🇺🇸 [English](README.md) | 🇰🇷 [한국어](README.ko.md) | 🇨🇳 **简体中文** | 🇭🇰 [繁體中文](README.zh-HK.md) | 🇯🇵 [日本語](README.ja.md)
 
 # Beating Yesterday
 
@@ -36,7 +36,7 @@
 - **首页记分牌**：逐回合对比今天与昨天，并给出判定结果、连胜纪录和最近 7 天的历史记录。日期会在本地时间午夜自动切换。
 - **Material 3 界面**：支持 Android 12 及以上版本的动态配色、浅色和深色主题、无边框布局、英文和韩文翻译，以及面向屏幕阅读器的标签和标题。
 
-所有数据都保存在设备上。唯一的网络请求是可选的食物查询。
+所有数据都保存在设备上，并会包含在 Android 的备份中。应用唯一会发出的网络请求是可选的食物查询。
 
 ## 计分方式
 
@@ -44,10 +44,10 @@
 
 | 指标 | 公式 |
 | --- | --- |
-| BMI | weight (kg) ÷ height (m)²，四舍五入保留一位小数 |
-| 基础代谢率（Mifflin–St Jeor） | 10 × weight + 6.25 × height − 5 × age **+ 5**（男性）或 **− 161**（女性） |
-| 每日能量消耗（TDEE） | BMR × activity factor（活动系数）：1.2 · 1.375 · 1.55 · 1.725 · 1.9（久坐 → 非常活跃） |
-| 每日热量目标 | TDEE + adjustment for the BMI category（按 BMI 分类的调整值），且不低于 1,500 kcal（男性）或 1,200 kcal（女性） |
+| BMI | 体重 (kg) ÷ 身高 (m)²，四舍五入保留一位小数 |
+| 基础代谢率（Mifflin–St Jeor） | 10 × 体重 + 6.25 × 身高 − 5 × 年龄 **+ 5**（男性）或 **− 161**（女性） |
+| 每日能量消耗（TDEE） | BMR × 活动系数：1.2 · 1.375 · 1.55 · 1.725 · 1.9（久坐 → 非常活跃） |
+| 每日热量目标 | TDEE + 按 BMI 分类的调整值，且不低于 1,500 kcal（男性）或 1,200 kcal（女性） |
 
 年龄按当前年份减去出生年份近似计算。BMI 分类采用韩国肥胖学会（Korean Society for the Study of Obesity）同样使用的亚太地区分界值：
 
@@ -109,8 +109,8 @@ flowchart LR
     di -. wires .-> vm
 ```
 
-- **`:core`** 包含所有能在普通 JVM 上测试的内容：领域模型、健康计算器、个人资料和餐食校验、对决与连胜引擎、专注计时器的状态机和控制器、存储库接口，以及 `I2790` API 客户端。它不依赖 AndroidX，并提供测试夹具（fake 对象和可控时钟），供应用的测试复用。
-- **`:app`** 包含 Compose 界面、每个界面各一个的 ViewModel（以 `StateFlow` 暴露不可变的 UI 状态）、基于 Room 和 DataStore 的存储库实现、类型安全的 Navigation Compose 路由，以及在 `Application` 中构建的小型 `AppContainer`。
+- **`:core`** 包含所有能在普通 JVM 上测试的内容，并按功能划分为不同的包：领域模型及其存储库接口、个人资料和餐食校验、健康计算器、对决与连胜引擎、专注计时器的状态机和控制器，以及 `I2790` API 客户端。它不依赖 AndroidX，并提供测试夹具（fake 对象和可控时钟），供应用的测试复用。
+- **`:app`** 包含按功能分包的 Compose 界面、每个界面各一个的 ViewModel（以 `StateFlow` 暴露不可变的 UI 状态）、基于 Room 和 DataStore 的存储库实现、类型安全的 Navigation Compose 路由，以及在 `Application` 中构建的小型 `AppContainer`。
 - 时间来自注入的 `java.time.Clock`，这让日期边界既可测试，又以本地时间为准。
 
 ## 技术栈
@@ -136,7 +136,9 @@ beating-yesterday/
 │   ├── schemas/                          导出的 Room 架构，供将来迁移使用
 │   └── src/
 │       ├── main/kotlin/com/jumincho/beatingyesterday/
-│       │   ├── data/                     Room 数据库、DataStore、存储库实现
+│       │   ├── data/
+│       │   │   ├── database/             Room 数据库、实体、DAO 和存储库
+│       │   │   └── preferences/          个人资料和计时器的 DataStore 存储库
 │       │   ├── di/                       AppContainer（手动依赖注入）
 │       │   └── ui/                       界面和 ViewModel
 │       │       ├── home/  diet/  focus/  tasks/  profile/
@@ -147,13 +149,12 @@ beating-yesterday/
 │   └── src/
 │       ├── main/kotlin/com/jumincho/beatingyesterday/core/
 │       │   ├── contest/                  回合、判定、连胜、最近几天的结果
-│       │   ├── data/                     存储库接口
+│       │   ├── focus/                    专注时段、计时器状态机和控制器
 │       │   ├── food/                     Food Safety Korea I2790 客户端
 │       │   ├── health/                   BMI、BMR、TDEE、热量目标
-│       │   ├── meal/  profile/  validation/
-│       │   ├── model/                    领域模型
+│       │   ├── meal/  profile/  todo/    模型、存储库接口和表单校验
 │       │   ├── time/                     设备时钟和日期切换
-│       │   └── timer/                    专注计时器状态机和控制器
+│       │   └── validation/               表单字段错误
 │       ├── test/                         单元测试
 │       └── testFixtures/                 与应用测试共享的 fake 对象
 ├── docs/

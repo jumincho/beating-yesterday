@@ -1,6 +1,6 @@
 <div align="center">
 
-🇺🇸 **English** | 🇨🇳 [简体中文](README.zh-CN.md) | 🇭🇰 [繁體中文](README.zh-HK.md) | 🇯🇵 [日本語](README.ja.md) | 🇰🇷 [한국어](README.ko.md)
+🇺🇸 **English** | 🇰🇷 [한국어](README.ko.md) | 🇨🇳 [简体中文](README.zh-CN.md) | 🇭🇰 [繁體中文](README.zh-HK.md) | 🇯🇵 [日本語](README.ja.md)
 
 # Beating Yesterday
 
@@ -53,7 +53,8 @@ on GitHub Actions, not captured on a phone.
 - **Material 3 UI** — dynamic colour on Android 12+, light and dark themes, edge-to-edge
   layout, English and Korean translations, and screen-reader labels and headings.
 
-All data stays on the device. The only network request is the optional food lookup.
+All data is stored on the device and included in Android's backups. The only network request the
+app makes is the optional food lookup.
 
 ## How the scoring works
 
@@ -132,14 +133,15 @@ flowchart LR
     di -. wires .-> vm
 ```
 
-- **`:core`** holds everything that can be tested on a plain JVM: domain models, the health
-  calculator, profile and meal validation, the contest and streak engine, the focus-timer state
-  machine and controller, the repository interfaces and the `I2790` API client. It has no
-  AndroidX dependencies and ships test fixtures (fakes and a controllable clock) that the app's
-  tests reuse.
-- **`:app`** contains the Compose UI, one ViewModel per screen exposing immutable UI state as a
-  `StateFlow`, Room and DataStore implementations of the repositories, type-safe Navigation
-  Compose routes and a small `AppContainer` built in the `Application`.
+- **`:core`** holds everything that can be tested on a plain JVM, in one package per feature:
+  the domain models and their repository interfaces, profile and meal validation, the health
+  calculator, the contest and streak engine, the focus-timer state machine and controller, and
+  the `I2790` API client. It has no AndroidX dependencies and ships test fixtures (fakes and a
+  controllable clock) that the app's tests reuse.
+- **`:app`** contains the Compose UI in one package per feature, one ViewModel per screen
+  exposing immutable UI state as a `StateFlow`, the Room and DataStore implementations of the
+  repositories, type-safe Navigation Compose routes and a small `AppContainer` built in the
+  `Application`.
 - Time comes from an injected `java.time.Clock`, which keeps day boundaries testable and local.
 
 ## Tech stack
@@ -165,7 +167,9 @@ beating-yesterday/
 │   ├── schemas/                          exported Room schema, for future migrations
 │   └── src/
 │       ├── main/kotlin/com/jumincho/beatingyesterday/
-│       │   ├── data/                     Room database, DataStore, repository implementations
+│       │   ├── data/
+│       │   │   ├── database/             Room database, entities, DAOs and repositories
+│       │   │   └── preferences/          DataStore repositories for the profile and the timer
 │       │   ├── di/                       AppContainer (manual dependency injection)
 │       │   └── ui/                       screens and ViewModels
 │       │       ├── home/  diet/  focus/  tasks/  profile/
@@ -176,13 +180,12 @@ beating-yesterday/
 │   └── src/
 │       ├── main/kotlin/com/jumincho/beatingyesterday/core/
 │       │   ├── contest/                  rounds, verdict, streak, recent days
-│       │   ├── data/                     repository interfaces
+│       │   ├── focus/                    focus sessions, timer state machine and controller
 │       │   ├── food/                     Food Safety Korea I2790 client
 │       │   ├── health/                   BMI, BMR, TDEE, calorie target
-│       │   ├── meal/  profile/  validation/
-│       │   ├── model/                    domain models
+│       │   ├── meal/  profile/  todo/    models, repository interfaces and form validation
 │       │   ├── time/                     device clock and day rollover
-│       │   └── timer/                    focus timer state machine and controller
+│       │   └── validation/               form field errors
 │       ├── test/                         unit tests
 │       └── testFixtures/                 fakes shared with the app's tests
 ├── docs/
