@@ -25,7 +25,14 @@ import java.time.LocalTime
 
 /** The meals of one [type]. */
 data class MealSection(val type: MealType, val meals: List<MealEntry>) {
+    /** Calories of all [meals]. */
     val totalKcal: Int get() = meals.sumOf { it.kcal }
+
+    companion object {
+        /** One section per [MealType], in display order, each holding the [meals] of that type. */
+        fun groupByType(meals: List<MealEntry>): List<MealSection> =
+            MealType.entries.map { type -> MealSection(type, meals.filter { it.type == type }) }
+    }
 }
 
 /** State of the Diet screen. */
@@ -75,15 +82,9 @@ class DietViewModel(
                 DietUiState.Ready(
                     date = date,
                     daysAgo = -offset,
-                    sections = MealType.entries.map { type -> MealSection(type, meals.filter { it.type == type }) },
+                    sections = MealSection.groupByType(meals),
                     metrics = profile?.let { HealthCalculator.metricsFor(it, date) },
-                    suggestedType = if (offset ==
-                        0
-                    ) {
-                        MealType.suggestedFor(LocalTime.now(clock))
-                    } else {
-                        MealType.BREAKFAST
-                    },
+                    suggestedType = suggestedMealType(isToday = offset == 0),
                 )
             }
         }
@@ -118,4 +119,8 @@ class DietViewModel(
     fun onDeletedMessageShown() {
         _deletedMeal.value = null
     }
+
+    /** The meal type offered first: the one for the current time today, breakfast on earlier days. */
+    private fun suggestedMealType(isToday: Boolean): MealType =
+        if (isToday) MealType.suggestedFor(LocalTime.now(clock)) else MealType.BREAKFAST
 }

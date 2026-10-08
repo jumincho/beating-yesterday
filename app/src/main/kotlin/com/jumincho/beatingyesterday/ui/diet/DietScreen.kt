@@ -213,7 +213,7 @@ private fun DietScreenPreview() {
             uiState = DietUiState.Ready(
                 date = today,
                 daysAgo = 0,
-                sections = MealType.entries.map { type -> MealSection(type, meals.filter { it.type == type }) },
+                sections = MealSection.groupByType(meals),
                 metrics = HealthMetrics(22.4, BmiCategory.NORMAL, 1_420, 2_200, 2_200),
                 suggestedType = MealType.DINNER,
             ),

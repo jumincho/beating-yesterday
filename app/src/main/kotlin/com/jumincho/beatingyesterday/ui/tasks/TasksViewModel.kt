@@ -18,19 +18,18 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
-/**
- * State of the Tasks screen.
- *
- * @property tasks open tasks (including ones carried over from earlier days) followed by the
- * tasks completed today.
- */
-data class TasksUiState(
-    val isLoading: Boolean = true,
-    val today: LocalDate? = null,
-    val tasks: List<TodoItem> = emptyList(),
-) {
-    /** Tasks completed today. */
-    val completedCount: Int get() = tasks.count { it.completedOn != null }
+/** State of the Tasks screen. */
+sealed interface TasksUiState {
+    data object Loading : TasksUiState
+
+    /**
+     * @property tasks open tasks (including ones carried over from earlier days) followed by the
+     * tasks completed [today].
+     */
+    data class Ready(val today: LocalDate, val tasks: List<TodoItem>) : TasksUiState {
+        /** Tasks completed today. */
+        val completedCount: Int get() = tasks.count { it.isDone }
+    }
 }
 
 /** Today's task list. */
@@ -44,12 +43,8 @@ class TasksViewModel(private val todoRepository: TodoRepository, today: Flow<Loc
     val deletedTask: StateFlow<TodoItem?> = _deletedTask.asStateFlow()
 
     val uiState: StateFlow<TasksUiState> = currentDate.filterNotNull()
-        .flatMapLatest { date ->
-            todoRepository.observeTodos(date).map { tasks ->
-                TasksUiState(isLoading = false, today = date, tasks = tasks)
-            }
-        }
-        .stateIn(viewModelScope, WhileUiSubscribed, TasksUiState())
+        .flatMapLatest { date -> todoRepository.observeTodos(date).map { tasks -> TasksUiState.Ready(date, tasks) } }
+        .stateIn(viewModelScope, WhileUiSubscribed, TasksUiState.Loading)
 
     /** Adds a task for today; blank titles are ignored and long ones are shortened. */
     fun addTask(title: String) {

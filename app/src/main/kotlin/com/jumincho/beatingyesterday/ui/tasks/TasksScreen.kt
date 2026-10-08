@@ -84,28 +84,34 @@ fun TasksScreen(
         modifier = modifier,
         topBar = { TopAppBar(title = { Text(stringResource(R.string.tasks_title)) }) },
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        bottomBar = { AddTaskBar(enabled = !uiState.isLoading, onAddTask = onAddTask) },
+        bottomBar = { AddTaskBar(enabled = uiState is TasksUiState.Ready, onAddTask = onAddTask) },
     ) { innerPadding ->
-        val today = uiState.today
-        when {
-            uiState.isLoading || today == null -> LoadingState(Modifier.padding(innerPadding))
+        when (uiState) {
+            TasksUiState.Loading -> LoadingState(Modifier.padding(innerPadding))
 
-            uiState.tasks.isEmpty() -> EmptyState(
-                icon = R.drawable.ic_task_alt,
-                title = stringResource(R.string.tasks_empty_title),
-                body = stringResource(R.string.tasks_empty_body),
-                modifier = Modifier.padding(innerPadding),
-            )
-
-            else -> LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentPadding = PaddingValues(vertical = 8.dp),
-            ) {
-                item { TasksSummary(completed = uiState.completedCount, total = uiState.tasks.size) }
-                items(uiState.tasks, key = { it.id }) { task ->
-                    TaskRow(task = task, today = today, onToggle = { onToggle(task) }, onDelete = { onDelete(task) })
+            is TasksUiState.Ready -> if (uiState.tasks.isEmpty()) {
+                EmptyState(
+                    icon = R.drawable.ic_task_alt,
+                    title = stringResource(R.string.tasks_empty_title),
+                    body = stringResource(R.string.tasks_empty_body),
+                    modifier = Modifier.padding(innerPadding),
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
+                    contentPadding = PaddingValues(vertical = 8.dp),
+                ) {
+                    item { TasksSummary(completed = uiState.completedCount, total = uiState.tasks.size) }
+                    items(uiState.tasks, key = { it.id }) { task ->
+                        TaskRow(
+                            task = task,
+                            today = uiState.today,
+                            onToggle = { onToggle(task) },
+                            onDelete = { onDelete(task) },
+                        )
+                    }
                 }
             }
         }
@@ -164,8 +170,7 @@ private fun TasksScreenPreview() {
     val today = LocalDate.of(2026, 9, 23)
     BeatingYesterdayTheme(dynamicColor = false) {
         TasksScreen(
-            uiState = TasksUiState(
-                isLoading = false,
+            uiState = TasksUiState.Ready(
                 today = today,
                 tasks = listOf(
                     TodoItem(1, "Finish the statistics assignment", today.minusDays(1)),

@@ -5,7 +5,6 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.jumincho.beatingyesterday.BeatingYesterdayApplication
-import com.jumincho.beatingyesterday.core.meal.MealType
 import com.jumincho.beatingyesterday.di.AppContainer
 import com.jumincho.beatingyesterday.ui.diet.DietViewModel
 import com.jumincho.beatingyesterday.ui.diet.MealEditorViewModel
@@ -14,7 +13,6 @@ import com.jumincho.beatingyesterday.ui.home.HomeViewModel
 import com.jumincho.beatingyesterday.ui.navigation.MealEditorRoute
 import com.jumincho.beatingyesterday.ui.profile.ProfileViewModel
 import com.jumincho.beatingyesterday.ui.tasks.TasksViewModel
-import java.time.LocalDate
 
 /** ViewModel factories wired to the [AppContainer] of the running application. */
 object AppViewModelProvider {
@@ -56,8 +54,8 @@ object AppViewModelProvider {
             val container = container()
             MealEditorViewModel(
                 mealId = route.mealId,
-                date = LocalDate.ofEpochDay(route.epochDay),
-                initialType = MealType.entries.firstOrNull { it.name == route.mealType } ?: MealType.BREAKFAST,
+                date = route.date,
+                initialType = route.type,
                 mealRepository = container.mealRepository,
                 foodSearch = container.foodSearchService,
             )

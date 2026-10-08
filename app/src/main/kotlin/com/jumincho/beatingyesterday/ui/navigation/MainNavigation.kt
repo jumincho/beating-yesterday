@@ -48,20 +48,10 @@ fun MainNavigation(navController: NavHostController = rememberNavController()) {
             composable<DietRoute> {
                 DietScreen(
                     onAddMeal = { date, type ->
-                        navController.navigate(MealEditorRoute(epochDay = date.toEpochDay(), mealType = type.name)) {
-                            launchSingleTop = true
-                        }
+                        navController.navigate(MealEditorRoute.add(date, type)) { launchSingleTop = true }
                     },
                     onEditMeal = { meal ->
-                        navController.navigate(
-                            MealEditorRoute(
-                                epochDay = meal.date.toEpochDay(),
-                                mealType = meal.type.name,
-                                mealId = meal.id,
-                            ),
-                        ) {
-                            launchSingleTop = true
-                        }
+                        navController.navigate(MealEditorRoute.edit(meal)) { launchSingleTop = true }
                     },
                 )
             }

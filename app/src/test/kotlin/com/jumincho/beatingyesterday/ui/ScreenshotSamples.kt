@@ -103,7 +103,7 @@ internal object ScreenshotSamples {
     val diet = DietUiState.Ready(
         date = today,
         daysAgo = 0,
-        sections = MealType.entries.map { type -> MealSection(type, meals.filter { it.type == type }) },
+        sections = MealSection.groupByType(meals),
         metrics = metrics,
         suggestedType = MealType.SNACK,
     )
@@ -126,7 +126,7 @@ internal object ScreenshotSamples {
         todayTotal = totals.recordFor(today).focusTime,
     )
 
-    val tasksState = TasksUiState(isLoading = false, today = today, tasks = tasks)
+    val tasksState = TasksUiState.Ready(today = today, tasks = tasks)
 
     /** The saved profile, open for editing, with its health numbers. */
     val profile = ProfileUiState(isLoading = false, draft = ProfileDraft.from(userProfile), preview = metrics)

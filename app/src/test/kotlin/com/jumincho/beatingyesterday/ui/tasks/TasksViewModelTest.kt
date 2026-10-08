@@ -12,6 +12,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertInstanceOf
 import org.junit.jupiter.api.extension.RegisterExtension
 import java.time.LocalDate
 
@@ -37,14 +38,16 @@ class TasksViewModelTest {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         }
 
-    private fun TasksViewModel.titles(): List<String> = uiState.value.tasks.map { it.title }
+    private fun TasksViewModel.ready(): TasksUiState.Ready = assertInstanceOf<TasksUiState.Ready>(uiState.value)
+
+    private fun TasksViewModel.titles(): List<String> = ready().tasks.map { it.title }
 
     @Test
     fun `lists open tasks, including ones carried over, but not tasks finished on earlier days`() = runTest {
         val viewModel = createViewModel()
 
         assertEquals(listOf("Finish the report", "Read"), viewModel.titles())
-        assertEquals(0, viewModel.uiState.value.completedCount)
+        assertEquals(0, viewModel.ready().completedCount)
     }
 
     @Test
@@ -61,23 +64,23 @@ class TasksViewModelTest {
     @Test
     fun `completing a task counts it today and reopening it undoes that`() = runTest {
         val viewModel = createViewModel()
-        val report = viewModel.uiState.value.tasks.first()
+        val report = viewModel.ready().tasks.first()
 
         viewModel.toggle(report)
         assertEquals(today, todos.all.first { it.id == report.id }.completedOn)
-        assertEquals(1, viewModel.uiState.value.completedCount)
+        assertEquals(1, viewModel.ready().completedCount)
         assertEquals(listOf("Read", "Finish the report"), viewModel.titles())
 
-        viewModel.toggle(viewModel.uiState.value.tasks.last())
+        viewModel.toggle(viewModel.ready().tasks.last())
         assertNull(todos.all.first { it.id == report.id }.completedOn)
-        assertEquals(0, viewModel.uiState.value.completedCount)
+        assertEquals(0, viewModel.ready().completedCount)
     }
 
     @Test
     fun `the list follows the new day`() = runTest {
         val date = MutableStateFlow(today)
         val viewModel = createViewModel(date)
-        viewModel.toggle(viewModel.uiState.value.tasks.first())
+        viewModel.toggle(viewModel.ready().tasks.first())
 
         date.value = today.plusDays(1)
 
@@ -87,7 +90,7 @@ class TasksViewModelTest {
     @Test
     fun `deleting a task can be undone`() = runTest {
         val viewModel = createViewModel()
-        val read = viewModel.uiState.value.tasks.last()
+        val read = viewModel.ready().tasks.last()
 
         viewModel.delete(read)
         assertEquals(read, viewModel.deletedTask.value)
