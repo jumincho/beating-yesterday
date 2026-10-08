@@ -2,20 +2,16 @@ package com.jumincho.beatingyesterday.ui.diet
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -35,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -49,8 +44,6 @@ import com.jumincho.beatingyesterday.core.meal.MealType
 import com.jumincho.beatingyesterday.ui.AppViewModelProvider
 import com.jumincho.beatingyesterday.ui.components.LoadingState
 import com.jumincho.beatingyesterday.ui.components.SectionHeader
-import com.jumincho.beatingyesterday.ui.format.bmiText
-import com.jumincho.beatingyesterday.ui.format.dateText
 import com.jumincho.beatingyesterday.ui.format.kcalText
 import com.jumincho.beatingyesterday.ui.format.label
 import com.jumincho.beatingyesterday.ui.theme.BeatingYesterdayTheme
@@ -154,107 +147,6 @@ fun DietScreen(
                         }
                     }
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun DayNavigator(
-    date: LocalDate,
-    daysAgo: Int,
-    onPreviousDay: () -> Unit,
-    onNextDay: () -> Unit,
-    onToday: () -> Unit,
-) {
-    val isToday = daysAgo == 0
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onPreviousDay) {
-            Icon(
-                painter = painterResource(R.drawable.ic_chevron_left),
-                contentDescription = stringResource(R.string.diet_previous_day),
-            )
-        }
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .clickable(
-                    enabled = !isToday,
-                    onClickLabel = stringResource(R.string.diet_show_today),
-                    onClick = onToday,
-                ),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                text = when (daysAgo) {
-                    0 -> stringResource(R.string.today)
-                    1 -> stringResource(R.string.yesterday)
-                    else -> dateText(date, skeleton = "EEEE")
-                },
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                text = dateText(date, skeleton = "yMMMd"),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        IconButton(onClick = onNextDay, enabled = !isToday) {
-            Icon(
-                painter = painterResource(R.drawable.ic_chevron_right),
-                contentDescription = stringResource(R.string.diet_next_day),
-            )
-        }
-    }
-}
-
-@Composable
-private fun IntakeSummary(state: DietUiState.Ready) {
-    val total = state.totalKcal
-    val target = state.metrics?.dailyTargetKcal
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = stringResource(R.string.diet_intake_label), style = MaterialTheme.typography.labelLarge)
-            if (target == null) {
-                Text(text = kcalText(total), style = MaterialTheme.typography.headlineSmall)
-            } else {
-                Text(
-                    text = stringResource(R.string.diet_intake_of_target, kcalText(total), kcalText(target)),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                val over = total > target
-                LinearProgressIndicator(
-                    progress = { (total.toFloat() / target).coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth(),
-                    color = if (over) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-                )
-                Text(
-                    text = if (over) {
-                        stringResource(R.string.diet_over_target, kcalText(total - target))
-                    } else {
-                        stringResource(R.string.diet_remaining, kcalText(target - total))
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            state.metrics?.let { metrics ->
-                Text(
-                    text = stringResource(
-                        R.string.diet_target_basis,
-                        bmiText(metrics.bmi),
-                        stringResource(metrics.bmiCategory.label),
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            if (!state.hasMeals) {
-                Text(
-                    text = stringResource(R.string.diet_no_meals_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
     }
