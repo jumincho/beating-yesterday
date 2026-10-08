@@ -19,9 +19,9 @@ fun BeatingYesterdayApp(viewModel: MainViewModel = viewModel(factory = AppViewMo
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Crossfade(targetState = uiState, label = "app content") { state ->
             when (state) {
-                AppUiState.Loading -> {}
-                AppUiState.NeedsOnboarding -> OnboardingScreen()
-                AppUiState.Ready -> MainNavigation()
+                MainUiState.Loading -> {}
+                MainUiState.NeedsOnboarding -> OnboardingScreen()
+                MainUiState.Ready -> MainNavigation()
             }
         }
     }

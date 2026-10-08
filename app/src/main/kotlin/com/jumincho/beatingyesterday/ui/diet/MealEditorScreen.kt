@@ -55,10 +55,9 @@ import com.jumincho.beatingyesterday.core.meal.MealType
 import com.jumincho.beatingyesterday.core.validation.FieldError
 import com.jumincho.beatingyesterday.ui.components.InfoCard
 import com.jumincho.beatingyesterday.ui.components.LoadingState
-import com.jumincho.beatingyesterday.ui.format.errorSupportingText
+import com.jumincho.beatingyesterday.ui.components.errorSupportingText
 import com.jumincho.beatingyesterday.ui.format.kcalText
 import com.jumincho.beatingyesterday.ui.format.label
-import com.jumincho.beatingyesterday.ui.format.message
 import com.jumincho.beatingyesterday.ui.theme.BeatingYesterdayTheme
 import kotlin.math.roundToInt
 

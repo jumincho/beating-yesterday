@@ -1,15 +1,12 @@
 package com.jumincho.beatingyesterday.ui.format
 
 import android.text.format.DateFormat
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.jumincho.beatingyesterday.R
-import com.jumincho.beatingyesterday.core.validation.FieldError
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.LocalTime
@@ -85,21 +82,4 @@ fun timeText(time: LocalTime): String {
     return remember(time, locale) {
         DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).format(time)
     }
-}
-
-/** The message explaining a form [FieldError]. */
-@Composable
-@ReadOnlyComposable
-fun FieldError.message(): String = when (this) {
-    FieldError.Required -> stringResource(R.string.error_required)
-    FieldError.NotANumber -> stringResource(R.string.error_not_a_number)
-    is FieldError.TooLong -> pluralStringResource(R.plurals.error_too_long, maxLength, maxLength)
-    is FieldError.OutOfRange -> stringResource(R.string.error_out_of_range, min, max)
-}
-
-/** Supporting-text slot content for a text field showing [error], or `null` when there is none. */
-fun errorSupportingText(error: FieldError?): (@Composable () -> Unit)? = if (error == null) {
-    null
-} else {
-    { Text(error.message()) }
 }

@@ -35,13 +35,12 @@ import com.jumincho.beatingyesterday.core.health.HealthMetrics
 import com.jumincho.beatingyesterday.core.profile.ActivityLevel
 import com.jumincho.beatingyesterday.core.profile.ProfileField
 import com.jumincho.beatingyesterday.core.profile.Sex
-import com.jumincho.beatingyesterday.core.validation.FieldError
+import com.jumincho.beatingyesterday.ui.components.FieldErrorText
+import com.jumincho.beatingyesterday.ui.components.errorSupportingText
 import com.jumincho.beatingyesterday.ui.format.bmiText
 import com.jumincho.beatingyesterday.ui.format.description
-import com.jumincho.beatingyesterday.ui.format.errorSupportingText
 import com.jumincho.beatingyesterday.ui.format.kcalText
 import com.jumincho.beatingyesterday.ui.format.label
-import com.jumincho.beatingyesterday.ui.format.message
 
 /** The profile fields, shared by onboarding and the Profile screen. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -199,18 +198,6 @@ private fun MetricRow(label: String, value: String, emphasized: Boolean = false)
             text = value,
             style = if (emphasized) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,
             fontWeight = if (emphasized) FontWeight.SemiBold else null,
-        )
-    }
-}
-
-@Composable
-private fun FieldErrorText(error: FieldError?) {
-    if (error != null) {
-        Text(
-            text = error.message(),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.padding(start = 16.dp),
         )
     }
 }
