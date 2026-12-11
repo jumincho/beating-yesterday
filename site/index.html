@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Beating Yesterday, a daily match against yesterday's you</title>
+    <meta
+      name="description"
+      content="An Android habit tracker that scores every day as a match against the day before. Play a day in your browser with the same rules the app uses."
+    />
+    <meta name="theme-color" content="#0b0d1a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Beating Yesterday" />
+    <meta
+      property="og:description"
+      content="Every day is a match against yesterday's you. Diet, focus and tasks, three rounds."
+    />
+    <meta property="og:image" content="./og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#play" data-i18n="skip">Skip to the demo</a>
+
+    <header class="bar">
+      <a class="brand" href="#top" aria-label="Beating Yesterday">
+        <canvas class="brand-icon" width="10" height="12" aria-hidden="true"></canvas>
+        <span>BEATING YESTERDAY</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#play" data-i18n="nav.play">Play</a>
+        <a href="#streak" data-i18n="nav.streak">Streak</a>
+        <a href="#app" data-i18n="nav.app">App</a>
+        <a href="#rules" data-i18n="nav.rules">Rules</a>
+        <a href="#built" data-i18n="nav.built">How it's built</a>
+      </nav>
+      <div class="bar-end">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+        </div>
+        <a class="gh" href="https://github.com/jumincho/beating-yesterday" aria-label="GitHub repository">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges">
+            <path
+              fill="currentColor"
+              d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1h-1v-3h-1v-1h2v-1h1V6h-1V4h-1v1H9V4H7v1H6V4H5v2H4v4h1v1h2v1H6v1H5v-1H3v1h1v1h2v2H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-screen">
+          <canvas class="stage hero-stage" aria-hidden="true"></canvas>
+          <div class="hud" aria-hidden="true">
+            <div class="hud-side hud-yesterday">
+              <span class="hud-name" data-i18n="hud.yesterday">YESTERDAY</span>
+              <span class="hud-pips"><i></i><i></i><i></i></span>
+            </div>
+            <div class="hud-center">
+              <span class="hud-round">ROUND 1</span>
+              <span class="hud-label">DIET</span>
+            </div>
+            <div class="hud-side hud-today">
+              <span class="hud-name" data-i18n="hud.today">TODAY</span>
+              <span class="hud-pips"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="callout hero-callout" aria-hidden="true"></div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">An Android app, first built in 2021, rebuilt in 2026</p>
+          <h1 id="hero-title" class="title">
+            <span class="title-line">BEATING</span>
+            <span class="title-line accent">YESTERDAY</span>
+          </h1>
+          <p class="lede" data-i18n="hero.lede">
+            Every day is a three round match against the person you were yesterday. Eat closer to your target, focus a
+            little longer, finish one more task.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#play" data-i18n="hero.play">Play today's match</a>
+            <a class="btn" href="https://github.com/jumincho/beating-yesterday" data-i18n="hero.source"
+              >Source on GitHub</a
+            >
+            <a class="btn" href="./beating-yesterday-debug.apk" data-apk hidden data-i18n="hero.apk"
+              >Download the APK</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="play" class="section play" aria-labelledby="play-title">
+        <header class="section-head">
+          <p class="kicker">01</p>
+          <h2 id="play-title" data-i18n="play.title">Play a day</h2>
+          <p data-i18n="play.lede">
+            Fill in two days and let them fight. The scoring below runs the same rules as the app, checked against the
+            same test cases.
+          </p>
+        </header>
+
+        <div class="arena">
+          <form class="corner corner-yesterday" data-day="yesterday" aria-labelledby="yesterday-title">
+            <h3 id="yesterday-title" class="corner-title" data-i18n="day.yesterday">Yesterday</h3>
+            <fieldset class="field">
+              <legend><span class="icon" data-icon="apple"></span><span data-i18n="round.diet">Diet</span></legend>
+              <label class="num">
+                <input type="number" name="kcal" min="0" max="9000" step="10" inputmode="numeric" />
+                <span>kcal</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="noMeals" />
+                <span data-i18n="day.noMeals">No meals logged</span>
+              </label>
+            </fieldset>
+            <fieldset class="field">
+              <legend>
+                <span class="icon" data-icon="hourglass"></span><span data-i18n="round.focus">Focus</span>
+              </legend>
+              <input type="range" name="focus" min="0" max="480" step="5" />
+              <output name="focusOut"></output>
+            </fieldset>
+            <fieldset class="field">
+              <legend><span class="icon" data-icon="check"></span><span data-i18n="round.tasks">Tasks</span></legend>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="One task fewer">-</button>
+                <input type="number" name="tasks" min="0" max="30" inputmode="numeric" />
+                <button type="button" data-step="1" aria-label="One task more">+</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="ring">
+            <div class="ring-screen">
+              <canvas class="stage play-stage" aria-hidden="true"></canvas>
+              <div class="callout play-callout" aria-hidden="true"></div>
+            </div>
+            <div class="ring-controls">
+              <button type="button" class="btn btn-primary fight" data-i18n="play.fight">FIGHT</button>
+              <button type="button" class="btn shuffle" data-i18n="play.shuffle">Shuffle</button>
+            </div>
+            <ol class="rounds" aria-live="polite"></ol>
+            <p class="verdict" aria-live="polite"></p>
+          </div>
+
+          <form class="corner corner-today" data-day="today" aria-labelledby="today-title">
+            <h3 id="today-title" class="corner-title" data-i18n="day.today">Today</h3>
+            <fieldset class="field">
+              <legend><span class="icon" data-icon="apple"></span><span data-i18n="round.diet">Diet</span></legend>
+              <label class="num">
+                <input type="number" name="kcal" min="0" max="9000" step="10" inputmode="numeric" />
+                <span>kcal</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="noMeals" />
+                <span data-i18n="day.noMeals">No meals logged</span>
+              </label>
+            </fieldset>
+            <fieldset class="field">
+              <legend>
+                <span class="icon" data-icon="hourglass"></span><span data-i18n="round.focus">Focus</span>
+              </legend>
+              <input type="range" name="focus" min="0" max="480" step="5" />
+              <output name="focusOut"></output>
+            </fieldset>
+            <fieldset class="field">
+              <legend><span class="icon" data-icon="check"></span><span data-i18n="round.tasks">Tasks</span></legend>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="One task fewer">-</button>
+                <input type="number" name="tasks" min="0" max="30" inputmode="numeric" />
+                <button type="button" data-step="1" aria-label="One task more">+</button>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+
+        <details class="profile">
+          <summary>
+            <span data-i18n="profile.summary">Daily target</span>
+            <strong class="target"></strong>
+            <span class="profile-hint" data-i18n="profile.edit">Change the profile</span>
+          </summary>
+          <form class="profile-form">
+            <label>
+              <span data-i18n="profile.sex">Sex</span>
+              <select name="sex">
+                <option value="FEMALE" data-i18n="profile.female">Female</option>
+                <option value="MALE" data-i18n="profile.male">Male</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="profile.birthYear">Birth year</span>
+              <input name="birthYear" inputmode="numeric" />
+            </label>
+            <label>
+              <span data-i18n="profile.height">Height (cm)</span>
+              <input name="height" inputmode="decimal" />
+            </label>
+            <label>
+              <span data-i18n="profile.weight">Weight (kg)</span>
+              <input name="weight" inputmode="decimal" />
+            </label>
+            <label class="wide">
+              <span data-i18n="profile.activity">Activity</span>
+              <select name="activity">
+                <option value="SEDENTARY" data-i18n="activity.SEDENTARY">Sedentary, little or no exercise</option>
+                <option value="LIGHT" data-i18n="activity.LIGHT">Light, exercise 1 to 3 days a week</option>
+                <option value="MODERATE" data-i18n="activity.MODERATE">Moderate, exercise 3 to 5 days a week</option>
+                <option value="ACTIVE" data-i18n="activity.ACTIVE">Active, exercise 6 to 7 days a week</option>
+                <option value="VERY_ACTIVE" data-i18n="activity.VERY_ACTIVE">
+                  Very active, hard daily training or physical work
+                </option>
+              </select>
+            </label>
+            <p class="profile-errors" aria-live="polite"></p>
+            <dl class="metrics"></dl>
+          </form>
+        </details>
+      </section>
+
+      <section id="streak" class="section streak" aria-labelledby="streak-title">
+        <header class="section-head">
+          <p class="kicker">02</p>
+          <h2 id="streak-title" data-i18n="streak.title">Keep the streak alive</h2>
+          <p data-i18n="streak.lede">
+            Each day that beats the one before adds to your streak. The last two days below are the ones you just
+            played.
+          </p>
+        </header>
+        <div class="streak-board">
+          <div class="flame-count">
+            <canvas class="flame" width="10" height="12" aria-hidden="true"></canvas>
+            <p><strong class="streak-days">0</strong> <span class="streak-unit"></span></p>
+          </div>
+          <ol class="week"></ol>
+        </div>
+        <p class="note" data-i18n="streak.note">
+          Today can extend a streak but never break it, because the day is not over yet. A loss only counts once
+          midnight passes.
+        </p>
+      </section>
+
+      <section id="app" class="section app" aria-labelledby="app-title">
+        <header class="section-head">
+          <p class="kicker">03</p>
+          <h2 id="app-title" data-i18n="app.title">Inside the app</h2>
+          <p data-i18n="app.lede">
+            Log meals with an optional lookup in the Food Safety Korea database, run focus sessions that pick up again
+            after the app closes, and tick off the day's tasks. Your data stays on the phone.
+          </p>
+        </header>
+        <ul class="phones"></ul>
+      </section>
+
+      <section id="rules" class="section rules" aria-labelledby="rules-title">
+        <header class="section-head">
+          <p class="kicker">04</p>
+          <h2 id="rules-title" data-i18n="rules.title">House rules</h2>
+          <p data-i18n="rules.lede">Three rounds a day. Win more rounds than you lose and the day is yours.</p>
+        </header>
+        <div class="rule-cards">
+          <article class="card">
+            <span class="icon icon-lg" data-icon="apple"></span>
+            <h3 data-i18n="round.diet">Diet</h3>
+            <p data-i18n="rules.diet">
+              Whichever day ends closer to your calorie target wins. Eating less is not automatically better. A day
+              without a logged meal has no data, so the round is skipped.
+            </p>
+          </article>
+          <article class="card">
+            <span class="icon icon-lg" data-icon="hourglass"></span>
+            <h3 data-i18n="round.focus">Focus</h3>
+            <p data-i18n="rules.focus">
+              More whole minutes of focus wins. Seconds are dropped, so 24 minutes 59 seconds counts as 24 minutes.
+            </p>
+          </article>
+          <article class="card">
+            <span class="icon icon-lg" data-icon="check"></span>
+            <h3 data-i18n="round.tasks">Tasks</h3>
+            <p data-i18n="rules.tasks">
+              More completed tasks wins. Equal numbers tie the round, just like the other two.
+            </p>
+          </article>
+        </div>
+        <div class="formulas card">
+          <h3 data-i18n="rules.targetTitle">Where the target comes from</h3>
+          <ol>
+            <li>
+              <strong>BMI</strong>
+              <span data-i18n="rules.bmi">
+                Weight divided by height squared. The categories use the Asia-Pacific cut-offs of 18.5, 23 and 25 from
+                the WHO Western Pacific Region, also used in Korea.
+              </span>
+            </li>
+            <li>
+              <strong>BMR</strong>
+              <span data-i18n="rules.bmr">
+                Mifflin-St Jeor: 10 x weight + 6.25 x height - 5 x age, plus 5 for men or minus 161 for women.
+              </span>
+            </li>
+            <li>
+              <strong>TDEE</strong>
+              <span data-i18n="rules.tdee"
+                >BMR times an activity factor from 1.2 for sedentary to 1.9 for very active.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="rules.targetLabel">Target</strong>
+              <span data-i18n="rules.target">
+                TDEE plus 300 kcal when underweight, minus 300 when overweight and minus 500 when obese, never below
+                1,500 kcal for men or 1,200 kcal for women.
+              </span>
+            </li>
+          </ol>
+          <p class="note" data-i18n="rules.disclaimer">
+            These are general population estimates to keep the game fair, not medical advice.
+          </p>
+        </div>
+      </section>
+
+      <section id="built" class="section built" aria-labelledby="built-title">
+        <header class="section-head">
+          <p class="kicker">05</p>
+          <h2 id="built-title" data-i18n="built.title">One rule book, two players</h2>
+          <p data-i18n="built.lede">
+            The app scores days in Kotlin. This page scores them in TypeScript. A shared file of rule cases keeps the
+            two honest: both test suites read it, so they cannot drift apart.
+          </p>
+        </header>
+        <div
+          class="diagram"
+          role="img"
+          aria-label="spec/rule-cases.json is read by the Kotlin core tests and the web demo tests. The core module is used by the Android app."
+        >
+          <div class="node node-spec">
+            <code>spec/rule-cases.json</code><span data-i18n="built.spec">32 shared cases</span>
+          </div>
+          <div class="wire wire-left" aria-hidden="true"></div>
+          <div class="wire wire-right" aria-hidden="true"></div>
+          <div class="node node-core"><code>:core</code><span data-i18n="built.core">Kotlin rules, JUnit</span></div>
+          <div class="node node-site">
+            <code>site/</code><span data-i18n="built.site">TypeScript port, Vitest</span>
+          </div>
+          <div class="wire wire-down" aria-hidden="true"></div>
+          <div class="node node-app"><code>:app</code><span data-i18n="built.app">Compose, Room, DataStore</span></div>
+        </div>
+        <ul class="chips">
+          <li>Kotlin 2</li>
+          <li>Jetpack Compose</li>
+          <li>Material 3</li>
+          <li>Room</li>
+          <li>DataStore</li>
+          <li>Coroutines</li>
+          <li>Robolectric</li>
+          <li>Roborazzi</li>
+          <li>TypeScript</li>
+          <li>Vite</li>
+          <li>Canvas 2D</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p data-i18n="foot.history">First built in 2021 and rebuilt from scratch in 2026.</p>
+      <p>
+        <a href="https://github.com/jumincho/beating-yesterday" data-i18n="foot.source">Source</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://github.com/jumincho/beating-yesterday/blob/main/LICENSE" data-i18n="foot.license"
+          >MIT License</a
+        >
+        <span aria-hidden="true">/</span>
+        <span data-i18n="foot.fonts">Galmuri and Pretendard fonts under the SIL Open Font License</span>
+      </p>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
