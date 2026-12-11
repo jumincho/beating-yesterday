@@ -4,6 +4,7 @@
  *   ../docs/banner.svg     animated README banner
  *   public/og.png          link preview image, 1200 by 630
  *   public/favicon.svg     browser tab icon
+ *   ../app/src/main/res/drawable/ic_launcher_*.xml   Android launcher icon layers
  *
  * Run with `npm run art`. Text is set in Galmuri, read straight from its bitmap (BDF) files.
  */
@@ -525,7 +526,81 @@ function favicon(): string {
   );
 }
 
+// Android launcher icon ---------------------------------------------------------------------------
+// An adaptive icon is 108 by 108 dp, and launchers may crop it to any shape inside the middle 66 dp
+// circle, so the mark sits in that circle on a 4 dp pixel grid.
+
+const ICON_PIXEL = 4;
+const ICON_X = 30;
+const ICON_Y = 28;
+const ICON_MARK: Sprite = [...BRAND.slice(0, 11), ".tttttttttt."];
+
+function launcherBackground(): Layer {
+  const layer = new Layer("background").rect(0, 0, 108, 108, "#0b0d1a");
+  const bands = ["#11142a", "#161a34", "#1d2245"];
+  bands.forEach((color, band) => {
+    const top = 64 + band * 16;
+    for (let x = -2; x < 108; x += ICON_PIXEL) {
+      const checker = Math.round((x + 2) / ICON_PIXEL) % 2;
+      layer.rect(x, top + checker * ICON_PIXEL, ICON_PIXEL, ICON_PIXEL, color);
+    }
+    layer.rect(0, top + 8, 108, 108 - top - 8, color);
+  });
+  const star = (col: number, row: number, color: string): void => {
+    layer.rect(ICON_X + col * ICON_PIXEL, ICON_Y + row * ICON_PIXEL, ICON_PIXEL, ICON_PIXEL, color);
+  };
+  star(2, 2, "#d3d8f3");
+  star(4, 0, "#6c739c");
+  return layer;
+}
+
+function launcherForeground(): Layer {
+  return new Layer("foreground").sprite(ICON_MARK, BRAND_PALETTE, ICON_X, ICON_Y, ICON_PIXEL);
+}
+
+/** One colour for themed icons: yesterday's bar drawn as an outline, today's bar solid. */
+function launcherMonochrome(): Layer {
+  const layer = new Layer("monochrome");
+  const cell = (col: number, row: number, w: number, h: number): void => {
+    layer.rect(ICON_X + col * ICON_PIXEL, ICON_Y + row * ICON_PIXEL, w * ICON_PIXEL, h * ICON_PIXEL, "#ffffff");
+  };
+  cell(1, 5, 4, 1);
+  cell(1, 10, 4, 1);
+  cell(1, 6, 1, 4);
+  cell(4, 6, 1, 4);
+  cell(7, 1, 4, 10);
+  return layer;
+}
+
+/** A layer as an Android vector drawable, one path per colour. */
+function vectorDrawable(layer: Layer): string {
+  const paths = new Map<string, string>();
+  for (const r of layer.rects) {
+    const color = `#FF${r.color.slice(1).toUpperCase()}`;
+    paths.set(color, `${paths.get(color) ?? ""}M${r.x},${r.y}h${r.w}v${r.h}h${-r.w}z`);
+  }
+  const body = [...paths]
+    .map(([color, data]) => `    <path\n        android:fillColor="${color}"\n        android:pathData="${data}" />\n`)
+    .join("");
+  return (
+    `<?xml version="1.0" encoding="utf-8"?>\n` +
+    `<!-- Drawn by site/scripts/make-art.ts. Run npm run art in site/ to change it. -->\n` +
+    `<vector xmlns:android="http://schemas.android.com/apk/res/android"\n` +
+    `    android:width="108dp"\n    android:height="108dp"\n` +
+    `    android:viewportWidth="108"\n    android:viewportHeight="108">\n${body}</vector>\n`
+  );
+}
+
+const iconRes = (name: string): string => root(`../app/src/main/res/drawable/${name}.xml`);
+writeFileSync(iconRes("ic_launcher_background"), vectorDrawable(launcherBackground()));
+writeFileSync(iconRes("ic_launcher_foreground"), vectorDrawable(launcherForeground()));
+writeFileSync(iconRes("ic_launcher_monochrome"), vectorDrawable(launcherMonochrome()));
+if (process.env.ICON_PREVIEW) {
+  writeFileSync(process.env.ICON_PREVIEW, rasterize([launcherBackground(), launcherForeground()], 108, 108, 4));
+  writeFileSync(`${process.env.ICON_PREVIEW}.mono.png`, rasterize([launcherMonochrome()], 108, 108, 4));
+}
+
 writeFileSync(root("../docs/banner.svg"), banner());
 writeFileSync(root("public/og.png"), ogImage());
 writeFileSync(root("public/favicon.svg"), favicon());
-console.log("Wrote docs/banner.svg, site/public/og.png and site/public/favicon.svg");
+console.log("Wrote the banner, link preview, favicon and Android launcher icon");
