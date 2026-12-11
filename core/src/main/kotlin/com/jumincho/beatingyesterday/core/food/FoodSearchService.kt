@@ -8,10 +8,10 @@ fun interface FoodSearchService {
 
 /** Outcome of a [FoodSearchService.search]. */
 sealed interface FoodSearchResult {
-    /** The search worked; [items] may be empty. [totalCount] counts all matches, not just [items]. */
+    /** The search worked. [items] may be empty. [totalCount] counts all matches, not just [items]. */
     data class Success(val items: List<FoodItem>, val totalCount: Int) : FoodSearchResult
 
-    /** The search failed; manual entry is still possible. */
+    /** The search failed. Manual entry is still possible. */
     data class Failure(val error: FoodSearchError) : FoodSearchResult
 }
 

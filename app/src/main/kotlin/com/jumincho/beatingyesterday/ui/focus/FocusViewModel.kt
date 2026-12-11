@@ -52,7 +52,7 @@ sealed interface FocusMessage {
  * State of the Focus screen.
  *
  * @property mode the active session's mode, or the mode that Start will use.
- * @property remaining time left for a countdown; `null` for a stopwatch.
+ * @property remaining time left for a countdown, or `null` for a stopwatch.
  * @property progress ring fill: the remaining fraction of a countdown, or the position within the
  * current hour of a stopwatch.
  * @property sessions today's sessions, newest first.

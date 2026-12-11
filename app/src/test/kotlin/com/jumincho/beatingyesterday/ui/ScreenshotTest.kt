@@ -162,7 +162,7 @@ class ScreenshotTest {
         composeRule.onNodeWithText(text).assertIsDisplayed()
     }
 
-    /** Saves the screen to `docs/screenshots/[name].png`; does nothing unless recording. */
+    /** Saves the screen to `docs/screenshots/[name].png` when recording, and does nothing otherwise. */
     private fun capture(name: String) {
         composeRule.onRoot().captureRoboImage(
             file = File(checkNotNull(System.getProperty("screenshots.dir")), "$name.png"),

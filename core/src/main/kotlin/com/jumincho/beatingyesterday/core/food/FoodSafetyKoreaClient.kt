@@ -21,7 +21,7 @@ import kotlin.coroutines.resumeWithException
  * `{baseUrl}/{apiKey}/I2790/json/{start}/{end}/DESC_KOR={query}` where the query is a
  * percent-encoded path segment. The key is part of the URL, so request URLs must never be logged.
  *
- * @param apiKey the personal service key issued by the portal; must not be blank.
+ * @param apiKey the personal service key issued by the portal. It must not be blank.
  * @param pageSize how many foods to request (the API pages with 1-based, inclusive indexes).
  */
 class FoodSafetyKoreaClient(

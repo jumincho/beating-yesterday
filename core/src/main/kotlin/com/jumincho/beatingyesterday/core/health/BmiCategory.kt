@@ -8,12 +8,12 @@ package com.jumincho.beatingyesterday.core.health
  * | Category    | BMI (kg/m²)   |
  * |-------------|---------------|
  * | Underweight | < 18.5        |
- * | Normal      | 18.5 – < 23   |
- * | Overweight  | 23 – < 25     |
+ * | Normal      | 18.5 to < 23  |
+ * | Overweight  | 23 to < 25    |
  * | Obese       | ≥ 25          |
  *
  * Sources: WHO Western Pacific Region, IASO and IOTF, *The Asia-Pacific perspective: redefining
- * obesity and its treatment* (2000); KSSO clinical practice guidelines for obesity.
+ * obesity and its treatment* (2000), and the KSSO clinical practice guidelines for obesity.
  */
 enum class BmiCategory {
     UNDERWEIGHT,

@@ -13,6 +13,6 @@ describe("page copy", () => {
 
   it("avoids the punctuation this project keeps out of its prose", () => {
     const visible = html.replace(/<[^>]+>/g, " ");
-    expect(visible).not.toMatch(/[—–·]/);
+    expect(visible).not.toMatch(new RegExp("[\\u2014\\u2013\\u00b7]"));
   });
 });

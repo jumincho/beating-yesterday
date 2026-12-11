@@ -49,7 +49,7 @@ private val STARTED_AT_MS = longPreferencesKey("started_at_ms")
 private val RESUMED_AT_MS = longPreferencesKey("resumed_at_ms")
 private val ELAPSED_MS = longPreferencesKey("elapsed_ms")
 
-/** The stored timer state; anything missing or malformed reads as [FocusTimerState.Idle]. */
+/** The stored timer state. Anything missing or malformed reads as [FocusTimerState.Idle]. */
 internal fun Preferences.toTimerState(): FocusTimerState {
     val mode = when (this[MODE]) {
         MODE_STOPWATCH -> TimerMode.Stopwatch
@@ -74,7 +74,7 @@ internal fun Preferences.toTimerState(): FocusTimerState {
     }
 }
 
-/** Writes [state]; [FocusTimerState.Idle] writes nothing. */
+/** Writes [state]. [FocusTimerState.Idle] writes nothing. */
 internal fun MutablePreferences.putTimerState(state: FocusTimerState) {
     if (state !is FocusTimerState.Active) return
     when (val mode = state.mode) {

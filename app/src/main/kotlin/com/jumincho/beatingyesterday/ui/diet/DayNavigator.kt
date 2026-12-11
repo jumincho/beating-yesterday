@@ -18,7 +18,7 @@ import com.jumincho.beatingyesterday.R
 import com.jumincho.beatingyesterday.ui.format.dateText
 import java.time.LocalDate
 
-/** Steps between days, never past today; tapping the date jumps back to today. */
+/** Steps between days, never past today. Tapping the date jumps back to today. */
 @Composable
 internal fun DayNavigator(
     date: LocalDate,

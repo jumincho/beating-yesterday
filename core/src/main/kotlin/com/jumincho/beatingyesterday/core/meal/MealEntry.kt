@@ -5,7 +5,7 @@ import java.time.LocalDate
 /**
  * One logged food or meal.
  *
- * @property id storage identifier; `0` for an entry that has not been saved yet.
+ * @property id storage identifier, or `0` for an entry that has not been saved yet.
  * @property date the local day the meal was eaten on.
  * @property kcal energy in kilocalories, never negative.
  */

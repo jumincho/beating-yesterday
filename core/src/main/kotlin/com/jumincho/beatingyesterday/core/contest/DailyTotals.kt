@@ -21,7 +21,7 @@ data class DailyTotals(
     val firstDate: LocalDate?
         get() = (intakeKcal.keys + focusTime.keys + tasksCompleted.keys).minOrNull()
 
-    /** The [DailyRecord] for [date]; empty if nothing was logged. */
+    /** The [DailyRecord] for [date], empty if nothing was logged. */
     fun recordFor(date: LocalDate): DailyRecord = DailyRecord(
         date = date,
         intakeKcal = intakeKcal[date],

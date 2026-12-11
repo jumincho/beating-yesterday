@@ -298,7 +298,7 @@ export class Stage {
 
   // Timeline helpers -------------------------------------------------------------------------
 
-  /** Resolves after [ms] of stage time; quicker when motion is reduced. */
+  /** Resolves after [ms] of stage time, sooner when motion is reduced. */
   wait(ms: number): Promise<void> {
     const until = this.time + (this.options.reducedMotion ? ms * 0.35 : ms);
     return new Promise((resolve) => {

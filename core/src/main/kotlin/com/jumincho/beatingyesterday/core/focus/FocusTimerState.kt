@@ -29,7 +29,7 @@ sealed interface FocusTimerState {
         /** When the session was started. */
         val startedAt: Instant
 
-        /** Time left at [now] for a countdown; `null` for a stopwatch. */
+        /** Time left at [now] for a countdown, or `null` for a stopwatch. */
         fun remainingAt(now: Instant): Duration? =
             (mode as? TimerMode.Countdown)?.let { (it.duration - elapsedAt(now)).coerceAtLeast(Duration.ZERO) }
     }
@@ -52,7 +52,7 @@ sealed interface FocusTimerState {
             return if (mode is TimerMode.Countdown) elapsed.coerceAtMost(mode.duration) else elapsed
         }
 
-        /** When a countdown will reach zero if it keeps running; `null` for a stopwatch. */
+        /** When a countdown will reach zero if it keeps running, or `null` for a stopwatch. */
         fun completesAt(): Instant? = (mode as? TimerMode.Countdown)?.let {
             resumedAt.plusNanos((it.duration - accumulated).inWholeNanoseconds)
         }

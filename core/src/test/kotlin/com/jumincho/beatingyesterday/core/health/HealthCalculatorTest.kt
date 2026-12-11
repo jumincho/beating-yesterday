@@ -97,7 +97,7 @@ class HealthCalculatorTest {
 
             val metrics = HealthCalculator.metricsFor(profile, today)
 
-            // Age 30; BMR 1648.75; TDEE 1648.75 × 1.55 = 2555.5625; BMI 22.857… → 22.9.
+            // Age 30, BMR 1648.75, TDEE 1648.75 × 1.55 = 2555.5625, BMI 22.857… → 22.9.
             assertEquals(
                 HealthMetrics(
                     bmi = 22.9,

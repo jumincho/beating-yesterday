@@ -46,7 +46,7 @@ class TasksViewModel(private val todoRepository: TodoRepository, today: Flow<Loc
         .flatMapLatest { date -> todoRepository.observeTodos(date).map { tasks -> TasksUiState.Ready(date, tasks) } }
         .stateIn(viewModelScope, WhileUiSubscribed, TasksUiState.Loading)
 
-    /** Adds a task for today; blank titles are ignored and long ones are shortened. */
+    /** Adds a task for today. Blank titles are ignored and long ones are shortened. */
     fun addTask(title: String) {
         val date = currentDate.value ?: return
         val trimmed = title.trim().take(TodoItem.TITLE_MAX_LENGTH)

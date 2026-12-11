@@ -108,7 +108,7 @@ class MealEditorViewModel(
         _uiState.update { it.copy(query = query) }
     }
 
-    /** Looks up the current query; a newer search replaces one still in flight. */
+    /** Looks up the current query. A newer search replaces one still in flight. */
     fun search() {
         val service = foodSearch ?: return
         val query = _uiState.value.query.trim()

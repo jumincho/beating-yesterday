@@ -45,7 +45,7 @@ import com.jumincho.beatingyesterday.ui.format.dateText
 import com.jumincho.beatingyesterday.ui.theme.BeatingYesterdayTheme
 import java.time.LocalDate
 
-/** Tasks: today's to-do list; completed tasks count towards the Tasks round. */
+/** Tasks: today's to-do list. Completed tasks count towards the Tasks round. */
 @Composable
 fun TasksScreen(viewModel: TasksViewModel = viewModel(factory = AppViewModelProvider.Factory)) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()

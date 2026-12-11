@@ -83,8 +83,8 @@ class FocusTimer(
     }
 
     /**
-     * Ends the active session. It is recorded if it lasted at least [MIN_RECORDED_DURATION];
-     * a countdown that already reached zero is recorded as completed instead.
+     * Ends the active session. It is recorded if it lasted at least [MIN_RECORDED_DURATION].
+     * A countdown that already reached zero is recorded as completed instead.
      */
     suspend fun stop(): StopResult = withSettledState { state, now ->
         if (state !is FocusTimerState.Active) return@withSettledState StopResult.NotRunning

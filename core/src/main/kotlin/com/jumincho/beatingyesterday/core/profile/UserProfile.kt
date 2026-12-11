@@ -2,14 +2,14 @@ package com.jumincho.beatingyesterday.core.profile
 
 import java.time.LocalDate
 
-/** Biological sex, used only to pick the matching Mifflin–St Jeor constant and calorie floor. */
+/** Biological sex, used only to pick the matching Mifflin-St Jeor constant and calorie floor. */
 enum class Sex { MALE, FEMALE }
 
 /**
  * Self-reported physical activity level.
  *
  * @property multiplier factor that scales the basal metabolic rate up to total daily energy
- * expenditure (the widely used 1.2–1.9 activity multipliers).
+ * expenditure (the widely used 1.2 to 1.9 activity multipliers).
  */
 enum class ActivityLevel(val multiplier: Double) {
     /** Little or no exercise. */

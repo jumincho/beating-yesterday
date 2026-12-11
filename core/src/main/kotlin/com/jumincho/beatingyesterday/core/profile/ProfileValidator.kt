@@ -35,16 +35,16 @@ data class ProfileDraft(
 
 /** Outcome of [ProfileValidator.validate]. */
 sealed interface ProfileValidationResult {
-    /** Every field is valid; [profile] is ready to be saved. */
+    /** Every field is valid and [profile] is ready to be saved. */
     data class Valid(val profile: UserProfile) : ProfileValidationResult
 
-    /** At least one field is invalid; [errors] holds one error per invalid field. */
+    /** At least one field is invalid. [errors] holds one error per invalid field. */
     data class Invalid(val errors: Map<ProfileField, FieldError>) : ProfileValidationResult
 }
 
 /**
  * Validates [ProfileDraft]s. The ranges keep the health formulas within sensible bounds: the
- * Mifflin–St Jeor equation was derived from adults, so ages outside 14–100 are rejected.
+ * Mifflin-St Jeor equation was derived from adults, so ages outside 14 to 100 are rejected.
  */
 object ProfileValidator {
     /** Longest name accepted, in characters. */
