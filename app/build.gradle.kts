@@ -12,7 +12,7 @@ plugins {
 
 /**
  * The optional Food Safety Korea OpenAPI key, from `local.properties` or the `FOOD_API_KEY`
- * environment variable. Without it the app still builds; food lookup is simply disabled.
+ * environment variable. Without it the app still builds and food lookup is simply disabled.
  */
 val foodApiKey: String = run {
     val localProperties = Properties()
@@ -83,7 +83,7 @@ android {
         abortOnError = true
         checkReleaseBuilds = false
         textReport = true
-        // Newer AndroidX releases need AGP 9 and compileSdk 37; the versions in the catalog are the newest
+        // Newer AndroidX releases need AGP 9 and compileSdk 37. The versions in the catalog are the newest
         // that work with AGP 8.13, so these network-based "newer version available" checks are noise here.
         disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
     }

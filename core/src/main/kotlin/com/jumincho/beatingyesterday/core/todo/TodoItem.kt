@@ -9,7 +9,7 @@ import java.time.LocalDate
  * list until it is completed or deleted. A completed task counts towards the day it was
  * completed on, so carrying it over never counts it twice.
  *
- * @property id storage identifier; `0` for a task that has not been saved yet.
+ * @property id storage identifier, or `0` for a task that has not been saved yet.
  * @property createdOn the day the task was added.
  * @property completedOn the day the task was ticked off, or `null` while it is open.
  */

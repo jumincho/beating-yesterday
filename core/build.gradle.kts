@@ -32,4 +32,8 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // The rule cases shared with the web demo in site/.
+    val ruleCases = rootProject.file("spec/rule-cases.json")
+    inputs.file(ruleCases).withPathSensitivity(PathSensitivity.RELATIVE).withPropertyName("ruleCases")
+    systemProperty("rule.cases", ruleCases.path)
 }

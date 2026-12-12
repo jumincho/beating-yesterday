@@ -12,7 +12,7 @@ import kotlin.math.roundToInt
  * @property bmi body mass index rounded to one decimal place.
  * @property bmiCategory the category of the rounded [bmi], so the number shown and the label
  * shown always agree.
- * @property basalMetabolicRateKcal Mifflin–St Jeor resting energy expenditure.
+ * @property basalMetabolicRateKcal Mifflin-St Jeor resting energy expenditure.
  * @property totalDailyEnergyExpenditureKcal [basalMetabolicRateKcal] scaled by the activity level.
  * @property dailyTargetKcal the calorie goal the Diet round is judged against.
  */
@@ -28,9 +28,9 @@ data class HealthMetrics(
  * Pure health formulas. These are general population estimates, not medical advice.
  *
  * - **BMI** = weight (kg) / height (m)².
- * - **BMR** (Mifflin–St Jeor): `10 × weight + 6.25 × height − 5 × age + s`, with `s = +5` for men
+ * - **BMR** (Mifflin-St Jeor): `10 × weight + 6.25 × height − 5 × age + s`, with `s = +5` for men
  *   and `s = −161` for women. Source: Mifflin MD, St Jeor ST, et al. *A new predictive equation
- *   for resting energy expenditure in healthy individuals.* Am J Clin Nutr. 1990;51(2):241–247.
+ *   for resting energy expenditure in healthy individuals.* Am J Clin Nutr 51(2), 241-247 (1990).
  * - **TDEE** = BMR × [ActivityLevel.multiplier].
  * - **Daily target** = TDEE adjusted by BMI category (underweight +300, normal ±0,
  *   overweight −300, obese −500 kcal), never below 1,500 kcal for men or 1,200 kcal for women.
@@ -52,7 +52,7 @@ object HealthCalculator {
         return weightKg / (heightM * heightM)
     }
 
-    /** Basal metabolic rate in kcal/day using the Mifflin–St Jeor equation. */
+    /** Basal metabolic rate in kcal/day using the Mifflin-St Jeor equation. */
     fun basalMetabolicRate(sex: Sex, weightKg: Double, heightCm: Double, ageYears: Int): Double {
         val base = 10 * weightKg + 6.25 * heightCm - 5 * ageYears
         return when (sex) {

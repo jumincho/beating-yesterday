@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import com.jumincho.beatingyesterday.ui.BeatingYesterdayApp
 import com.jumincho.beatingyesterday.ui.theme.BeatingYesterdayTheme
 
-/** The single activity; everything else is Compose. */
+/** The single activity. Everything else is Compose. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

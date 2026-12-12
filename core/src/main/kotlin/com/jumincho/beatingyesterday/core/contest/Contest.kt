@@ -55,10 +55,10 @@ data class ContestResult(
 /**
  * The rules of "beating yesterday":
  *
- * - **Diet** — the day whose intake is closer to the daily target wins. A day without any logged
+ * - **Diet**: the day whose intake is closer to the daily target wins. A day without any logged
  *   meal has no data, so the round is not judged.
- * - **Focus** — more whole minutes of focus wins.
- * - **Tasks** — more completed tasks wins.
+ * - **Focus**: more whole minutes of focus wins.
+ * - **Tasks**: more completed tasks wins.
  *
  * Equal values tie the round. Both days are judged against the same, current daily target.
  */

@@ -8,7 +8,7 @@ data class DayResult(val date: LocalDate, val verdict: Verdict)
 /**
  * Where today stands: its contest against yesterday, the winning streak and the recent results.
  *
- * @property today today's contest against yesterday; still in progress until midnight.
+ * @property today today's contest against yesterday, still in progress until midnight.
  * @property streakDays the number of consecutive days, ending today, that each beat the day before.
  * Today is still being played: it extends the streak as soon as it is winning, but it cannot break
  * the streak before it is over, so while today is not (yet) a win the streak ends yesterday.

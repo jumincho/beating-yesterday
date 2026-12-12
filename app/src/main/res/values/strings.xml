@@ -53,22 +53,22 @@
     <string name="activity_sedentary">Sedentary</string>
     <string name="activity_sedentary_description">Little or no exercise</string>
     <string name="activity_light">Lightly active</string>
-    <string name="activity_light_description">Light exercise 1–3 days a week</string>
+    <string name="activity_light_description">Light exercise 1 to 3 days a week</string>
     <string name="activity_moderate">Moderately active</string>
-    <string name="activity_moderate_description">Moderate exercise 3–5 days a week</string>
+    <string name="activity_moderate_description">Moderate exercise 3 to 5 days a week</string>
     <string name="activity_active">Active</string>
-    <string name="activity_active_description">Hard exercise 6–7 days a week</string>
+    <string name="activity_active_description">Hard exercise 6 to 7 days a week</string>
     <string name="activity_very_active">Very active</string>
     <string name="activity_very_active_description">Very hard exercise every day or a physical job</string>
 
     <!-- Health numbers -->
     <string name="health_title">Your numbers</string>
     <string name="health_bmi">BMI</string>
-    <string name="health_bmi_value">%1$s · %2$s</string>
+    <string name="health_bmi_value">%1$s (%2$s)</string>
     <string name="health_bmr">Basal metabolic rate</string>
     <string name="health_tdee">Daily energy use</string>
     <string name="health_target">Daily calorie target</string>
-    <string name="health_disclaimer">Estimates from standard formulas (Mifflin–St Jeor and the Asia-Pacific BMI cut-offs) for general guidance only. This is not medical advice.</string>
+    <string name="health_disclaimer">Estimates from standard formulas (Mifflin-St Jeor and the Asia-Pacific BMI cut-offs) for general guidance only. This is not medical advice.</string>
     <string name="bmi_underweight">Underweight</string>
     <string name="bmi_normal">Normal</string>
     <string name="bmi_overweight">Overweight</string>
@@ -80,7 +80,7 @@
     <string name="home_verdict_win">You’re beating yesterday!</string>
     <string name="home_verdict_lose">Yesterday’s you is ahead</string>
     <string name="home_verdict_draw">Neck and neck with yesterday</string>
-    <string name="home_rounds_summary">Won %1$d · Lost %2$d</string>
+    <string name="home_rounds_summary">Won %1$d, lost %2$d</string>
     <plurals name="home_streak">
         <item quantity="one">%d-day winning streak</item>
         <item quantity="other">%d-day winning streak</item>
@@ -96,9 +96,9 @@
     <string name="outcome_tied">Tie</string>
     <string name="outcome_no_data">No data</string>
     <string name="home_diet_no_meals">No meals logged</string>
-    <string name="home_diet_on_target">%1$s · on target</string>
-    <string name="home_diet_under">%1$s · %2$s under</string>
-    <string name="home_diet_over">%1$s · %2$s over</string>
+    <string name="home_diet_on_target">%1$s, on target</string>
+    <string name="home_diet_under">%1$s, %2$s under</string>
+    <string name="home_diet_over">%1$s, %2$s over</string>
     <plurals name="home_tasks_done">
         <item quantity="one">%d task done</item>
         <item quantity="other">%d tasks done</item>
@@ -128,7 +128,7 @@
     <string name="diet_over_target">%1$s over target</string>
     <string name="diet_target_basis">Target based on BMI %1$s (%2$s)</string>
     <string name="diet_no_meals_hint">No meals logged, so the Diet round has no data for this day.</string>
-    <string name="diet_section_title">%1$s · %2$s</string>
+    <string name="diet_section_title">%1$s (%2$s)</string>
     <string name="diet_section_empty">Nothing logged</string>
     <string name="diet_add_meal">Add meal</string>
     <string name="diet_add_to">Add to %1$s</string>
@@ -167,7 +167,7 @@
     <string name="focus_mode_timer">Timer</string>
     <string name="focus_mode_stopwatch">Stopwatch</string>
     <string name="focus_custom">Custom</string>
-    <string name="focus_custom_selected">Custom · %1$s</string>
+    <string name="focus_custom_selected">Custom (%1$s)</string>
     <string name="focus_custom_title">Custom timer</string>
     <string name="focus_start">Start</string>
     <string name="focus_pause">Pause</string>
@@ -177,13 +177,13 @@
     <string name="focus_status_running">Focusing</string>
     <string name="focus_status_paused">Paused</string>
     <string name="focus_sessions_title">Today’s sessions</string>
-    <string name="focus_sessions_summary">%1$s · %2$s</string>
+    <string name="focus_sessions_summary">%1$s in %2$s</string>
     <plurals name="focus_session_count">
         <item quantity="one">%d session</item>
         <item quantity="other">%d sessions</item>
     </plurals>
     <string name="focus_sessions_empty">No sessions yet. Sessions of at least a minute count towards the Focus round.</string>
-    <string name="focus_session_range">%1$s – %2$s</string>
+    <string name="focus_session_range">%1$s to %2$s</string>
     <string name="focus_delete_session">Delete the session started at %1$s</string>
     <string name="focus_message_saved">Saved %1$s of focus</string>
     <string name="focus_message_too_short">Sessions under a minute aren’t saved</string>

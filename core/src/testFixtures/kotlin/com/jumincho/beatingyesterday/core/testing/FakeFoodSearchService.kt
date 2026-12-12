@@ -5,7 +5,7 @@ import com.jumincho.beatingyesterday.core.food.FoodSearchService
 import kotlinx.coroutines.CompletableDeferred
 
 /**
- * Scriptable [FoodSearchService]. Set [result] to choose the answer; set [gate] to hold searches
+ * Scriptable [FoodSearchService]. Set [result] to choose the answer and [gate] to hold searches
  * in flight until it is completed.
  */
 class FakeFoodSearchService(var result: FoodSearchResult = FoodSearchResult.Success(emptyList(), 0)) :

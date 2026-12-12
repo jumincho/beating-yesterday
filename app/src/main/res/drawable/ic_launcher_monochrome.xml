@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn by site/scripts/make-art.ts. Run npm run art in site/ to change it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,48h16v4h-16zM34,68h16v4h-16zM34,52h4v16h-4zM46,52h4v16h-4zM58,32h16v40h-16z" />
+</vector>

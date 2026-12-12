@@ -36,7 +36,7 @@ data class MealEditorRoute(val epochDay: Long, val mealType: String, val mealId:
     /** The day a new meal is logged for. */
     val date: LocalDate get() = LocalDate.ofEpochDay(epochDay)
 
-    /** The pre-selected meal type; breakfast if [mealType] names no known type. */
+    /** The pre-selected meal type, or breakfast if [mealType] names no known type. */
     val type: MealType get() = MealType.entries.firstOrNull { it.name == mealType } ?: MealType.BREAKFAST
 
     companion object {

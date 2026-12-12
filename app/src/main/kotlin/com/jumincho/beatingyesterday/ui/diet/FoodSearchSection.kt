@@ -121,7 +121,7 @@ private fun FoodResultRow(food: FoodItem, onClick: () -> Unit) {
     val details = listOfNotNull(
         food.servingSize?.let { stringResource(R.string.food_serving_size, it) },
         food.maker,
-    ).joinToString(separator = " · ")
+    ).joinToString(separator = ", ")
     ListItem(
         headlineContent = { Text(food.name) },
         supportingContent = if (details.isEmpty()) {

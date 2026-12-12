@@ -28,7 +28,7 @@ import com.jumincho.beatingyesterday.ui.format.shortLabel
 import java.time.LocalDate
 import java.time.format.TextStyle
 
-/** One marker per recent day with its verdict, oldest first; [today] is outlined. */
+/** One marker per recent day with its verdict, oldest first. [today] is outlined. */
 @Composable
 internal fun HistoryStrip(days: List<DayResult>, today: LocalDate, modifier: Modifier = Modifier) {
     val locale = currentLocale()
