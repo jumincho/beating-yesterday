@@ -1,203 +1,253 @@
 <div align="center">
 
-🇺🇸 [English](README.md) | 🇰🇷 [한국어](README.ko.md) | 🇨🇳 [简体中文](README.zh-CN.md) | 🇭🇰 **繁體中文** | 🇯🇵 [日本語](README.ja.md)
+<a href="https://jumincho.github.io/beating-yesterday/"><img src="docs/banner.svg" width="100%" alt="Beating Yesterday：夜晚的屋頂上，一名像素格鬥家與褪色的自己對峙"></a>
 
-# Beating Yesterday
+[English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | **繁體中文** | [日本語](README.ja.md)
 
-**一個每日自我提升的追蹤應用程式——每一日，都是你與昨日的自己之間的一場比賽。**
+一款 Android 習慣追蹤應用程式，把每一日都記作與昨日的自己進行的三回合比賽。
 
 [![CI](https://github.com/jumincho/beating-yesterday/actions/workflows/ci.yml/badge.svg)](https://github.com/jumincho/beating-yesterday/actions/workflows/ci.yml)
+[![Demo](https://github.com/jumincho/beating-yesterday/actions/workflows/pages.yml/badge.svg)](https://jumincho.github.io/beating-yesterday/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-![Android 8.0+ (API 26)](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?logo=android&logoColor=white)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin 2.2](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
+
+### [在瀏覽器裏打一局](https://jumincho.github.io/beating-yesterday/)
 
 </div>
 
 ## 概覽
 
-記錄你吃了甚麼、專注了多久，以及完成了哪些任務。主頁（Home）畫面會讓今日與昨日分三個回合比賽——**飲食**（Diet）、**專注**（Focus）及**任務**（Tasks）——並告訴你是否正在勝過昨日的自己、連勝已維持多久，以及過去一星期的表現。
+大多數習慣應用程式拿你和一個定下後就被遺忘的目標比較。Beating Yesterday 只拿你和一個永遠公平的對手比較：
+一日前的你自己。
 
-| 主頁 | 飲食 | 專注 |
+記錄你吃了甚麼、專注了多久、完成了哪些任務。首頁會讓今日和昨日進行 **飲食**、**專注**、**任務** 三個回合
+的比賽，並顯示誰領先、連勝了幾日，以及最近七日的戰況。
+
+| 首頁 | 飲食 | 專注 |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home.png" width="250" alt="主頁：今日以 2 比 1 的回合數領先昨日，已連勝 3 日"> | <img src="docs/screenshots/diet.png" width="250" alt="飲食：已攝取 2,020 / 2,099 kcal，餐點按早餐、午餐及晚餐分組"> | <img src="docs/screenshots/focus.png" width="250" alt="專注：尚餘 38 分鐘的 50 分鐘倒數計時，以及之前的 3 個專注時段"> |
-| **任務** | **個人資料**（Profile） | **深色主題下的主頁** |
-| <img src="docs/screenshots/tasks.png" width="250" alt="任務：5 項任務中已完成 3 項，其中 1 項由昨日順延"> | <img src="docs/screenshots/profile.png" width="250" alt="個人資料：個人資料表格上方顯示 BMI、基礎代謝率、每日能量消耗及卡路里目標"> | <img src="docs/screenshots/home-dark.png" width="250" alt="深色主題下的主頁"> |
+| <img src="docs/screenshots/home.png" width="250" alt="首頁：今日以 2 比 1 領先昨日，已連勝 3 日"> | <img src="docs/screenshots/diet.png" width="250" alt="飲食：已攝入 2,020 kcal，目標 2,099 kcal，按早餐、午餐和晚餐分組"> | <img src="docs/screenshots/focus.png" width="250" alt="專注：50 分鐘倒數計時還剩 38 分鐘，下方是之前的 3 次專注"> |
+| **任務** | **個人資料** | **首頁，深色主題** |
+| <img src="docs/screenshots/tasks.png" width="250" alt="任務：5 項中完成 3 項，其中 1 項從昨日順延"> | <img src="docs/screenshots/profile.png" width="250" alt="個人資料：表單上方顯示 BMI、基礎代謝率、每日能量消耗和卡路里目標"> | <img src="docs/screenshots/home-dark.png" width="250" alt="深色主題下的首頁"> |
 
-這些截圖展示的是填入示範數據的應用程式真實 Compose 介面，由 GitHub Actions 上的 [Robolectric 截圖測試](app/src/test/kotlin/com/jumincho/beatingyesterday/ui/ScreenshotTest.kt)渲染而成，並非在手機上擷取。
+這些是填入範例資料的真實 Compose 介面，由 GitHub Actions 上的
+[Robolectric 截圖測試](app/src/test/kotlin/com/jumincho/beatingyesterday/ui/ScreenshotTest.kt)渲染。
+
+## 網頁演示
+
+[演示頁面](https://jumincho.github.io/beating-yesterday/)把應用程式的理念做成了一個小小的 8-bit 格鬥遊戲。
+填入兩日的資料，按下 **FIGHT**，看今日的你與褪色的昨日的你逐回合交手。
+
+- **與應用程式相同的規則。** 頁面用 Kotlin 規則的 TypeScript 移植版本計分。兩套實作都用同一個共用檔案
+  [`spec/rule-cases.json`](spec/rule-cases.json) 測試，因此不會彼此偏離。
+- **你自己的目標。** 修改個人資料後，每日卡路里目標和飲食回合的結果會立即更新。
+- **連勝面板** 說明今日的勝利如何延續連勝，以及為甚麼失敗要過了午夜才算數。
+- 支援 **英語和韓語**，可完全用鍵盤操作，開啟減少動態效果後動畫會停下。
+
+演示的設計說明見 [`site/DESIGN.md`](site/DESIGN.md)。
 
 ## 功能
 
-- **首次設定及個人資料**：輸入姓名、性別、出生年份、身高、體重及活動量，所有輸入均會經過驗證，並附有清晰的錯誤訊息。個人資料畫面會顯示你的 BMI、基礎代謝率、每日能量消耗，以及由此計算出的卡路里目標。
-- **飲食**：按早餐、午餐、晚餐或小食記錄每一餐；記錄可以編輯，刪除後亦可復原（Undo），並可瀏覽之前的日子。進度條會把當日的總攝取量與目標作比較。
-- **可選的卡路里查詢**：搜尋 Food Safety Korea 營養成分數據庫（OpenAPI 服務 `I2790`），並以其中一項結果填寫餐點。沒有 API 金鑰時，應用程式會作出說明，手動輸入仍可照常使用。
-- **專注計時器**：倒數計時（可選 25 或 50 分鐘，亦可自訂，最長 3 小時）或秒錶，可暫停（Pause）、繼續（Resume）及停止（Stop），並以進度環形式繪製在 Compose `Canvas` 上。時間按時間戳計算，進行中的專注時段亦會儲存，所以應用程式重新啟動後，計時器會由中斷的地方繼續。至少 1 分鐘的專注時段會被記錄；若倒數計時在應用程式關閉期間完結，會在下次啟動應用程式時記錄。
-- **任務**：新增、完成及刪除（可復原）當日的任務。未完成的任務會順延至翌日，直至你完成或刪除為止。
-- **主頁計分板**：逐個回合比較今日與昨日，並顯示判定結果、連勝紀錄及過去 7 日的紀錄。日期會在本地時間午夜自動轉換。
-- **Material 3 介面**：支援 Android 12 或以上版本的動態配色、淺色及深色主題、無邊框版面、英文及韓文翻譯，以及供螢幕閱讀器讀取的標籤和標題。
+- **引導與個人資料。** 填寫姓名、性別、出生年份、身高、體重和活動水平，並驗證輸入。個人資料頁顯示 BMI、
+  基礎代謝率、每日能量消耗以及由此得出的卡路里目標。
+- **飲食。** 按早餐、午餐、晚餐或加餐記錄飲食，可以編輯、刪除（可復原）並查看之前的日期。進度列把當日
+  總攝入與目標進行比較。
+- **可選的卡路里查詢。** 搜尋韓國食品安全處（Food Safety Korea）的營養資料庫（OpenAPI 服務 `I2790`），用結果填寫一餐。
+  沒有 API 金鑰時應用程式會說明情況，手動輸入照常可用。
+- **專注計時器。** 25 或 50 分鐘倒數計時、最長 3 小時的自定義時長，或碼錶，以進度環顯示。時間根據
+  時間戳計算，執行中的計時會被保存，應用程式重啟後會繼續。應用程式關閉期間結束的倒數計時，會在下次開啟時記錄。
+- **任務。** 新增、完成和刪除（可復原）當日的任務。未完成的任務會順延到翌日。
+- **首頁記分板。** 按回合顯示今日與昨日的比賽、結果、連勝和最近七日。日期在當地午夜切換。
+- **Material 3。** Android 12 及以上支援動態取色，淺色和深色主題，全螢幕佈局，英語和韓語，以及螢幕閱讀器
+  所用的標籤和標題。
 
-所有數據都儲存在裝置上，並會包含在 Android 的備份之中。應用程式唯一會發出的網絡請求是可選的食物查詢。
+所有資料都保存在裝置上，並包含在 Android 備份中。應用程式唯一的網絡請求就是可選的食品查詢。
 
 ## 計分方式
 
-### 健康指標
+### 每日比賽
+
+| 回合 | 今日獲勝的條件 | 某日沒有資料時 |
+| --- | --- | --- |
+| 飲食 | 當日攝入量最終更接近卡路里目標 | 任何一日沒有飲食記錄則跳過該回合 |
+| 專注 | 按整分鐘計算的專注時間更多 | 沒有專注記為 0 分鐘 |
+| 任務 | 當日完成的任務更多 | 沒有任務記為 0 項 |
+
+- 數值相同則該回合打平。兩日都以你當前的卡路里目標為準。
+- **結果。** 贏的回合多於輸的回合則當日獲勝，少於則落敗，否則為平局。
+- **連勝。** 連續多少日，每一日都贏了前一日。今日一領先就會延續連勝，但在午夜之前不會中斷連勝。
+- 專注時段計入開始的那一日，任務計入完成的那一日。
+
+### 健康數值
 
 | 數值 | 公式 |
 | --- | --- |
-| BMI | 體重 (kg) ÷ 身高 (m)²，四捨五入至小數點後一位 |
-| 基礎代謝率（Mifflin–St Jeor） | 10 × 體重 + 6.25 × 身高 − 5 × 年齡 **+ 5**（男性）或 **− 161**（女性） |
-| 每日能量消耗（TDEE） | BMR × 活動係數：1.2 · 1.375 · 1.55 · 1.725 · 1.9（久坐 → 非常活躍） |
-| 每日卡路里目標 | TDEE + 按 BMI 類別的調整值，但不會低於 1,500 kcal（男性）或 1,200 kcal（女性） |
+| BMI | 體重（kg）÷ 身高（m）²，保留一位小數 |
+| 基礎代謝率（Mifflin-St Jeor） | 10 × 體重 + 6.25 × 身高 − 5 × 年齡，男性再 **+ 5**，女性再 **− 161** |
+| 每日能量消耗（TDEE） | 基礎代謝率 × 活動係數，從 1.2（久坐）到 1.9（非常活躍） |
+| 每日卡路里目標 | TDEE 加上下表的調整值，男性不低於 1,500 kcal，女性不低於 1,200 kcal |
 
-年齡以當前年份減去出生年份估算。BMI 類別使用韓國肥胖學會（Korean Society for the Study of Obesity）亦有採用的亞太區分界值：
+年齡按當前年份減去出生年份計算。BMI 分類採用亞太標準，韓國肥胖學會同樣使用這一標準。
 
-| BMI (kg/m²) | 類別 | 目標調整值 |
+| BMI（kg/m²） | 分類 | 目標調整 |
 | --- | --- | ---: |
-| < 18.5 | 過輕 | +300 kcal |
-| 18.5 – < 23 | 正常 | ±0 kcal |
-| 23 – < 25 | 過重 | −300 kcal |
-| ≥ 25 | 肥胖 | −500 kcal |
+| 低於 18.5 | 偏瘦 | +300 kcal |
+| 18.5 至低於 23 | 正常 | 0 kcal |
+| 23 至低於 25 | 超重 | −300 kcal |
+| 25 及以上 | 肥胖 | −500 kcal |
 
-這些調整值及卡路里下限是本應用程式自行訂定的保守數值，並非臨床建議。
+調整值和下限是本應用程式自己選定的保守數值，並非臨床建議。
 
 > [!NOTE]
-> 這些數字是以一般人口為基礎的估算，作激勵之用，並非醫療建議。改變飲食前，請先諮詢醫護專業人員。
+> 這些是為讓比賽公平而使用的一般人群估算值。調整飲食前請諮詢專業人士。
 
-參考資料：
+<details>
+<summary>參考文獻</summary>
 
-- Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. *A new predictive equation for
-  resting energy expenditure in healthy individuals.* Am J Clin Nutr. 1990;51(2):241–247.
+- Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO. *A new predictive equation
+  for resting energy expenditure in healthy individuals.* American Journal of Clinical Nutrition
+  51(2), 241-247 (1990).
 - WHO Regional Office for the Western Pacific, IASO and IOTF. *The Asia-Pacific perspective:
-  redefining obesity and its treatment.* 2000.
-- Korean Society for the Study of Obesity. *Diagnosis of Obesity: 2022 Update of Clinical Practice
-  Guidelines for Obesity.* J Obes Metab Syndr. 2023;32(2):121–129.
+  redefining obesity and its treatment.* (2000).
+- Korean Society for the Study of Obesity. *Diagnosis of Obesity: 2022 Update of Clinical
+  Practice Guidelines for Obesity.* Journal of Obesity and Metabolic Syndrome 32(2), 121-129
+  (2023).
 
-### 每日對決
-
-| 回合 | 今日勝出的條件 | 沒有數據的情況 |
-| --- | --- | --- |
-| 飲食 | 當日攝取的卡路里比昨日更接近每日目標 | 其中一日沒有記錄任何餐點 |
-| 專注 | 專注的完整分鐘數較多 | —（沒有專注則當作 0 分鐘） |
-| 任務 | 當日完成的任務較多 | —（沒有任務則當作 0） |
-
-- 數值相同則該回合打和。兩日均以你目前的卡路里目標作評定標準。
-- **判定**：今日贏的回合比輸的多即為**勝出**，比輸的少即為**落敗**，其他情況則為**和局**。
-- **連勝**：連續勝過前一日的日數。今日只要處於勝出狀態，便會即時計入連勝；但在午夜之前，今日不會令連勝中斷。
-- 專注時段計入開始當日；任務計入完成當日。
+</details>
 
 ## 架構
-
-程式碼分為一個純 Kotlin 的領域模組，以及一個輕量的 Android 應用程式模組。
 
 ```mermaid
 flowchart LR
     subgraph app [":app (Android)"]
-        ui["Compose 畫面"] -- "用戶事件" --> vm["ViewModel"]
-        vm -- "UI 狀態的 StateFlow" --> ui
-        data["Room + DataStore 儲存庫"]
-        di["AppContainer（手動依賴注入）"]
+        ui["Compose screens"] -- "user events" --> vm["ViewModels"]
+        vm -- "StateFlow of UI state" --> ui
+        data["Room and DataStore repositories"]
+        di["AppContainer"]
     end
-    subgraph core [":core（純 Kotlin，不依賴 Android）"]
-        domain["健康計算、對決及連勝規則、專注計時器、輸入驗證"]
-        contracts["儲存庫介面"]
-        food["Food Safety Korea 客戶端（OkHttp）"]
+    subgraph core [":core (pure Kotlin)"]
+        domain["Health math, contest and streak rules, focus timer, validation"]
+        contracts["Repository interfaces"]
+        food["Food Safety Korea client"]
     end
+    subgraph site ["site/ (web demo)"]
+        port["TypeScript port of the rules"]
+        game["Canvas stage and page"]
+    end
+    spec[("spec/rule-cases.json")]
     vm --> domain
     vm --> contracts
     vm --> food
     data -. implements .-> contracts
     di -. wires .-> vm
+    game --> port
+    spec -. tested by .-> domain
+    spec -. tested by .-> port
 ```
 
-- **`:core`** 包含所有可以在一般 JVM 上測試的部分，並按功能分成不同的套件：領域模型及其儲存庫介面、個人資料及餐點驗證、健康計算器、對決及連勝引擎、專注計時器的狀態機及控制器，以及 `I2790` API 客戶端。它不依賴 AndroidX，並提供測試夾具（fake 物件及可控制的時鐘），讓應用程式的測試重用。
-- **`:app`** 包含按功能分成套件的 Compose 介面、每個畫面各一個的 ViewModel（以 `StateFlow` 公開不可變的 UI 狀態）、以 Room 及 DataStore 實作的儲存庫、類型安全的 Navigation Compose 路由，以及在 `Application` 中建立的小型 `AppContainer`。
-- 時間來自注入的 `java.time.Clock`，令日子的分界既可測試，又以本地時間為準。
+- **`:core`** 包含所有可以在普通 JVM 上執行的程式碼，按功能分包：模型和儲存庫介面、輸入驗證、健康計算、比賽與
+  連勝引擎、專注計時器狀態機以及 `I2790` 客戶端。它沒有 Android 依賴，並提供應用程式測試複用的測試夾具（假實作
+  和可控時鐘）。
+- **`:app`** 包含 Compose 介面、每個頁面一個以 `StateFlow` 暴露不可變狀態的 ViewModel、Room 和 DataStore
+  儲存庫、型別安全的 Navigation Compose 路由，以及一個手寫的小型依賴容器。
+- **`site/`** 是網頁演示。它的規則直接移植自 `:core`，並共用同一套測試案例。
+- 時間來自注入的 `java.time.Clock`，因此日期邊界以當地時間為準，並且可以測試。
 
-## 技術棧
+## 技術堆疊
 
-| 範疇 | 選用技術 |
+| 領域 | 選擇 |
 | --- | --- |
-| 語言 | Kotlin 2.2（JVM 目標版本 17）、協程及 Flow |
-| UI | Jetpack Compose（BOM 2026.06.01）、Material 3、採用類型安全路由的 Navigation Compose |
-| 狀態 | AndroidX ViewModel 及 Lifecycle、`StateFlow` |
-| 儲存 | 以 Room 2.8（KSP）儲存餐點、專注時段及任務；以 DataStore Preferences 儲存個人資料及運行中的計時器 |
-| 網絡 | OkHttp 5 及 kotlinx.serialization |
-| 建置 | Gradle 8.14（Kotlin DSL、版本目錄）、Android Gradle Plugin 8.13、compile/target SDK 36、min SDK 26 |
-| 測試 | JUnit 6、kotlinx-coroutines-test、OkHttp MockWebServer；截圖測試使用 Robolectric 及 Roborazzi |
-| CI | GitHub Actions：每次推送都會執行單元測試、Android Lint 及建置偵錯版 APK；另有一個手動執行的工作流程用來重新錄製截圖 |
+| 語言 | Kotlin 2.2（JVM 17），協程與 Flow |
+| 介面 | Jetpack Compose（BOM 2026.06.01），Material 3，型別安全路由的 Navigation Compose |
+| 狀態 | AndroidX ViewModel 與 Lifecycle，`StateFlow` |
+| 儲存 | 飲食、專注和任務用 Room 2.8（KSP），個人資料和執行中的計時器用 DataStore |
+| 網絡 | OkHttp 5 與 kotlinx.serialization |
+| 建置 | Gradle 8.14（Kotlin DSL，版本目錄），Android Gradle Plugin 8.13，SDK 36，最低 SDK 26 |
+| 測試 | JUnit 6，kotlinx-coroutines-test，MockWebServer，Robolectric，Roborazzi |
+| 網頁演示 | TypeScript，Vite，Canvas 2D，Vitest，Galmuri 與 Pretendard 字體 |
+| CI | GitHub Actions：每次推送執行測試、Android Lint、偵錯版 APK 和演示檢查，從 `main` 部署 Pages |
 
-準確的版本號請參閱 [`gradle/libs.versions.toml`](gradle/libs.versions.toml)。
+具體版本見 [`gradle/libs.versions.toml`](gradle/libs.versions.toml) 和
+[`site/package.json`](site/package.json)。
 
-## 項目結構
+## 專案結構
 
 ```text
 beating-yesterday/
-├── app/                                  Android 應用程式
-│   ├── schemas/                          匯出的 Room 數據庫結構，供日後遷移之用
+├── app/                         Android 應用程式：Compose 介面、ViewModel、Room、DataStore
+│   ├── schemas/                 導出的 Room 資料庫結構
+│   └── src/test/                ViewModel、持久化和截圖測試
+├── core/                        純 Kotlin 規則，按功能分包
 │   └── src/
-│       ├── main/kotlin/com/jumincho/beatingyesterday/
-│       │   ├── data/
-│       │   │   ├── database/             Room 數據庫、實體、DAO 及儲存庫
-│       │   │   └── preferences/          個人資料及計時器的 DataStore 儲存庫
-│       │   ├── di/                       AppContainer（手動依賴注入）
-│       │   └── ui/                       畫面及 ViewModel
-│       │       ├── home/  diet/  focus/  tasks/  profile/
-│       │       └── components/  format/  navigation/  theme/
-│       ├── main/res/                     字串（英文、韓文）、圖示、啟動器圖示
-│       └── test/                         ViewModel、持久化映射及截圖測試
-├── core/                                 純 Kotlin 領域模組
-│   └── src/
-│       ├── main/kotlin/com/jumincho/beatingyesterday/core/
-│       │   ├── contest/                  回合、判定、連勝、最近數日的結果
-│       │   ├── focus/                    專注時段、計時器狀態機及控制器
-│       │   ├── food/                     Food Safety Korea I2790 客戶端
-│       │   ├── health/                   BMI、BMR、TDEE、卡路里目標
-│       │   ├── meal/  profile/  todo/    模型、儲存庫介面及表格驗證
-│       │   ├── time/                     裝置時鐘及日期轉換
-│       │   └── validation/               表格欄位錯誤
-│       ├── test/                         單元測試
-│       └── testFixtures/                 與應用程式測試共用的 fake 物件
-├── docs/
-│   ├── presentation.pptx                 項目簡報
-│   └── screenshots/                      README 截圖，於 CI 錄製
-├── gradle/libs.versions.toml             版本目錄
-└── .github/workflows/                    ci.yml（每次推送）、screenshots.yml（手動）
+│       ├── main/                contest、focus、food、health、meal、profile、todo、time
+│       ├── test/                單元測試，包括共享規則用例
+│       └── testFixtures/        與應用程式測試共用的假實作
+├── site/                        網頁演示（TypeScript，Vite）
+│   ├── src/rules/               規則的 TypeScript 移植
+│   ├── src/game/                精靈圖、場景和對戰舞台
+│   ├── src/ui/                  頁面各部分
+│   └── scripts/make-art.ts      生成 README 橫幅、連結預覽圖、網站圖示和應用程式圖示
+├── spec/rule-cases.json         兩套規則共同驗證的範例
+├── docs/                        橫幅、截圖和專案幻燈片
+└── .github/workflows/           ci.yml、pages.yml、screenshots.yml
 ```
 
-## 開始使用
+## 快速開始
 
-### 系統要求
+### Android 應用程式
 
-- JDK 17 或以上版本
-- Android SDK Platform 36
-- 支援 Android Gradle Plugin 8.13 的較新版本 Android Studio，用於在裝置或模擬器上執行應用程式
+需要 JDK 17 或更高版本、Android SDK Platform 36，以及用於在裝置或模擬器上執行的較新版 Android Studio。
 
-### 可選：食物查詢 API 金鑰
+```bash
+./gradlew assembleDebug                        # app/build/outputs/apk/debug/app-debug.apk
+./gradlew :core:test :app:testDebugUnitTest    # 單元測試
+./gradlew :app:lintDebug                       # Android Lint
+```
 
-卡路里查詢需要 Food Safety Korea Open API（`I2790` 服務）的個人金鑰，金鑰經由 [Food Safety Korea 數據平台](https://www.foodsafetykorea.go.kr/api/main.do)發出。請把金鑰放入項目根目錄的 `local.properties`（該檔案已被 git 忽略）：
+CI 在每次推送時執行相同的任務，並把偵錯版 APK 保存為工作流程產物。
+
+<details>
+<summary>可選：食品查詢金鑰</summary>
+
+卡路里查詢需要從[韓國食品安全資料門户](https://www.foodsafetykorea.go.kr/api/main.do)申請的
+`I2790` 服務個人金鑰。把它寫入專案根目錄下被 git 忽略的 `local.properties`：
 
 ```properties
 FOOD_API_KEY=your-key
 ```
 
-或者把 `FOOD_API_KEY` 匯出為環境變數。沒有金鑰的話，應用程式依然可以建置及執行，搜尋部分會說明查詢功能已停用。金鑰會被編譯進 APK，所以請使用專供客戶端應用程式使用的金鑰。
+也可以把 `FOOD_API_KEY` 設為環境變數。沒有金鑰時應用程式照樣可以建置和執行，搜尋區域會提示查詢已關閉。
+金鑰會被編譯進 APK，請使用面向客戶端應用程式的金鑰。
 
-### 建置及測試
+</details>
 
-```bash
-./gradlew assembleDebug                          # app/build/outputs/apk/debug/app-debug.apk
-./gradlew :core:test :app:testDebugUnitTest      # 單元測試
-./gradlew :app:lintDebug                         # Android Lint
-```
+<details>
+<summary>重新錄製截圖</summary>
 
-CI 會在每次推送時執行相同的任務，並把偵錯版 APK 以及測試和 Lint 報告作為工作流程構件上載。
-
-單元測試包括 [`ScreenshotTest`](app/src/test/kotlin/com/jumincho/beatingyesterday/ui/ScreenshotTest.kt)，它會以 Robolectric 渲染主要畫面，並檢查其關鍵內容。更改介面後，如要重新錄製 `docs/screenshots` 內的圖片，可以在 Actions 分頁執行 **Screenshots** 工作流程（它會把新圖片提交到其執行所在的分支），或在本機錄製：
+修改介面後，在 Actions 頁執行 **Screenshots** 工作流程，它會把新圖片提交到執行時所在的分支。也可以在本地
+錄製：
 
 ```bash
 ./gradlew :app:testDebugUnitTest --tests com.jumincho.beatingyesterday.ui.ScreenshotTest --rerun -PrecordScreenshots
 ```
 
-## 授權條款
+</details>
 
-[MIT](LICENSE) © 2021 jumincho
+### 網頁演示
+
+需要 Node.js 22 或更高版本。
+
+```bash
+cd site
+npm ci
+npm run dev      # 帶熱更新的本地服務器
+npm test         # 按 spec/rule-cases.json 執行規則測試
+npm run build    # 在 site/dist 生成靜態網站
+```
+
+推送到 `main` 後，演示會部署到 GitHub Pages。
+
+## 許可證
+
+[MIT](LICENSE) © 2021 jumincho。演示使用的 Galmuri 和 Pretendard 字體採用 SIL Open Font License。
