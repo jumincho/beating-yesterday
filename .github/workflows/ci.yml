@@ -13,6 +13,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  demo:
+    name: Web demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Check formatting and types
+        run: npm run lint
+
+      - name: Test the rules against spec/rule-cases.json
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
   build:
     name: Test, lint and assemble
     runs-on: ubuntu-latest
