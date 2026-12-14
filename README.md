@@ -274,3 +274,8 @@ Pushing to `main` deploys the demo to GitHub Pages.
 
 [MIT](LICENSE) © 2021 jumincho. The Galmuri and Pretendard fonts used by the demo are under the
 SIL Open Font License.
+
+## Credits
+
+The December 2026 remake of this project, including the demo page and these READMEs, was done
+by Claude in Claude Duet, using the [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer).

@@ -206,7 +206,9 @@ const MESSAGES = {
 
 export type MessageKey = keyof (typeof MESSAGES)["en"];
 
-const STORAGE_KEY = "beating-yesterday.lang";
+// A language the visitor picked with the toggle. The page starts in English otherwise. Earlier
+// versions saved the browser's language under another key, which is no longer read.
+const STORAGE_KEY = "beating-yesterday.language";
 const englishStatic = new Map<Element, string>();
 const listeners = new Set<(lang: Lang) => void>();
 let current: Lang = "en";
@@ -227,7 +229,7 @@ export function onLanguageChange(listener: (lang: Lang) => void): void {
   listeners.add(listener);
 }
 
-export function setLanguage(next: Lang): void {
+export function setLanguage(next: Lang, remember = false): void {
   current = next;
   document.documentElement.lang = next;
   for (const [element, english] of englishStatic) {
@@ -237,21 +239,23 @@ export function setLanguage(next: Lang): void {
   document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.lang === next));
   });
-  try {
-    localStorage.setItem(STORAGE_KEY, next);
-  } catch {
-    // Storage can be off in private windows. The choice then lasts for this visit only.
+  if (remember) {
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Storage can be off in private windows. The choice then lasts for this visit only.
+    }
   }
   listeners.forEach((listener) => listener(next));
 }
 
-/** Reads the English copy from the page, wires the toggle and picks the starting language. */
+/** Reads the English copy from the page, wires the toggle and starts in English or the saved pick. */
 export function initLanguage(): void {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     englishStatic.set(element, (element.textContent ?? "").replace(/\s+/g, " ").trim());
   });
   document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((button) => {
-    button.addEventListener("click", () => setLanguage(button.dataset.lang === "ko" ? "ko" : "en"));
+    button.addEventListener("click", () => setLanguage(button.dataset.lang === "ko" ? "ko" : "en", true));
   });
   let saved: string | null = null;
   try {
@@ -259,8 +263,7 @@ export function initLanguage(): void {
   } catch {
     saved = null;
   }
-  const preferred = saved ?? (navigator.language.toLowerCase().startsWith("ko") ? "ko" : "en");
-  setLanguage(preferred === "ko" ? "ko" : "en");
+  setLanguage(saved === "ko" ? "ko" : "en");
 }
 
 /** Every key used by the page has a Korean entry. Exposed for the test. */

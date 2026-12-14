@@ -251,3 +251,7 @@ npm run build    # 在 site/dist 生成静态网站
 ## 许可证
 
 [MIT](LICENSE) © 2021 jumincho。演示使用的 Galmuri 和 Pretendard 字体采用 SIL Open Font License。
+
+## 致谢
+
+本项目 2026 年 12 月的重制（包括演示页面和这些 README）由 Claude 在 Claude Duet 中完成，使用了 [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer)。
