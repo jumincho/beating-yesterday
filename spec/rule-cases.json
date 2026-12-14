@@ -1,0 +1,765 @@
+{
+  "description": "Shared rule cases. The Kotlin core tests and the web demo tests both read this file, so the app and the demo can never score a day differently.",
+  "health": [
+    {
+      "name": "a 30-year-old man of normal weight, moderately active",
+      "date": "2026-12-11",
+      "profile": {
+        "sex": "MALE",
+        "birthYear": 1996,
+        "heightCm": 175,
+        "weightKg": 70,
+        "activityLevel": "MODERATE"
+      },
+      "expected": {
+        "bmi": 22.9,
+        "bmiCategory": "NORMAL",
+        "basalMetabolicRateKcal": 1649,
+        "totalDailyEnergyExpenditureKcal": 2556,
+        "dailyTargetKcal": 2556
+      }
+    },
+    {
+      "name": "an underweight young woman gets 300 kcal more",
+      "date": "2026-12-11",
+      "profile": {
+        "sex": "FEMALE",
+        "birthYear": 2004,
+        "heightCm": 165,
+        "weightKg": 48,
+        "activityLevel": "LIGHT"
+      },
+      "expected": {
+        "bmi": 17.6,
+        "bmiCategory": "UNDERWEIGHT",
+        "basalMetabolicRateKcal": 1240,
+        "totalDailyEnergyExpenditureKcal": 1705,
+        "dailyTargetKcal": 2005
+      }
+    },
+    {
+      "name": "an obese sedentary woman is held at the 1,200 kcal floor",
+      "date": "2026-12-11",
+      "profile": {
+        "sex": "FEMALE",
+        "birthYear": 1946,
+        "heightCm": 150,
+        "weightKg": 70,
+        "activityLevel": "SEDENTARY"
+      },
+      "expected": {
+        "bmi": 31.1,
+        "bmiCategory": "OBESE",
+        "basalMetabolicRateKcal": 1077,
+        "totalDailyEnergyExpenditureKcal": 1292,
+        "dailyTargetKcal": 1200
+      }
+    },
+    {
+      "name": "an overweight man loses 300 kcal",
+      "date": "2026-12-11",
+      "profile": {
+        "sex": "MALE",
+        "birthYear": 1985,
+        "heightCm": 172,
+        "weightKg": 70.5,
+        "activityLevel": "ACTIVE"
+      },
+      "expected": {
+        "bmi": 23.8,
+        "bmiCategory": "OVERWEIGHT",
+        "basalMetabolicRateKcal": 1580,
+        "totalDailyEnergyExpenditureKcal": 2726,
+        "dailyTargetKcal": 2426
+      }
+    },
+    {
+      "name": "the category follows the rounded BMI (22.96 shows as 23.0)",
+      "date": "2026-12-11",
+      "profile": {
+        "sex": "MALE",
+        "birthYear": 1990,
+        "heightCm": 170,
+        "weightKg": 66.35,
+        "activityLevel": "SEDENTARY"
+      },
+      "expected": {
+        "bmi": 23,
+        "bmiCategory": "OVERWEIGHT",
+        "basalMetabolicRateKcal": 1551,
+        "totalDailyEnergyExpenditureKcal": 1861,
+        "dailyTargetKcal": 1561
+      }
+    },
+    {
+      "name": "18.45 rounds up to a normal 18.5",
+      "date": "2026-12-11",
+      "profile": {
+        "sex": "FEMALE",
+        "birthYear": 1999,
+        "heightCm": 180,
+        "weightKg": 59.78,
+        "activityLevel": "VERY_ACTIVE"
+      },
+      "expected": {
+        "bmi": 18.5,
+        "bmiCategory": "NORMAL",
+        "basalMetabolicRateKcal": 1427,
+        "totalDailyEnergyExpenditureKcal": 2711,
+        "dailyTargetKcal": 2711
+      }
+    },
+    {
+      "name": "age is the difference between calendar years",
+      "date": "2027-01-01",
+      "profile": {
+        "sex": "MALE",
+        "birthYear": 2012,
+        "heightCm": 158.5,
+        "weightKg": 47.2,
+        "activityLevel": "VERY_ACTIVE"
+      },
+      "expected": {
+        "bmi": 18.8,
+        "bmiCategory": "NORMAL",
+        "basalMetabolicRateKcal": 1393,
+        "totalDailyEnergyExpenditureKcal": 2646,
+        "dailyTargetKcal": 2646
+      }
+    },
+    {
+      "name": "a light man at the 1,500 kcal floor",
+      "date": "2026-12-11",
+      "profile": {
+        "sex": "MALE",
+        "birthYear": 1930,
+        "heightCm": 160,
+        "weightKg": 45,
+        "activityLevel": "SEDENTARY"
+      },
+      "expected": {
+        "bmi": 17.6,
+        "bmiCategory": "UNDERWEIGHT",
+        "basalMetabolicRateKcal": 975,
+        "totalDailyEnergyExpenditureKcal": 1170,
+        "dailyTargetKcal": 1500
+      }
+    }
+  ],
+  "contest": [
+    {
+      "name": "today wins every round",
+      "target": 2000,
+      "today": {
+        "intakeKcal": 1980,
+        "focusSeconds": 5400,
+        "tasksCompleted": 5
+      },
+      "yesterday": {
+        "intakeKcal": 2300,
+        "focusSeconds": 3000,
+        "tasksCompleted": 3
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "WON",
+          "FOCUS": "WON",
+          "TASKS": "WON"
+        },
+        "verdict": "WIN"
+      }
+    },
+    {
+      "name": "yesterday wins every round",
+      "target": 2000,
+      "today": {
+        "intakeKcal": 2600,
+        "focusSeconds": 600,
+        "tasksCompleted": 1
+      },
+      "yesterday": {
+        "intakeKcal": 2050,
+        "focusSeconds": 4200,
+        "tasksCompleted": 4
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "LOST",
+          "FOCUS": "LOST",
+          "TASKS": "LOST"
+        },
+        "verdict": "LOSE"
+      }
+    },
+    {
+      "name": "a day without meals leaves the Diet round unjudged",
+      "target": 2000,
+      "today": {
+        "intakeKcal": null,
+        "focusSeconds": 3600,
+        "tasksCompleted": 2
+      },
+      "yesterday": {
+        "intakeKcal": 2000,
+        "focusSeconds": 1800,
+        "tasksCompleted": 4
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "NO_DATA",
+          "FOCUS": "WON",
+          "TASKS": "LOST"
+        },
+        "verdict": "DRAW"
+      }
+    },
+    {
+      "name": "without a calorie target the Diet round is unjudged",
+      "target": null,
+      "today": {
+        "intakeKcal": 1800,
+        "focusSeconds": 0,
+        "tasksCompleted": 0
+      },
+      "yesterday": {
+        "intakeKcal": 2400,
+        "focusSeconds": 0,
+        "tasksCompleted": 0
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "NO_DATA",
+          "FOCUS": "TIED",
+          "TASKS": "TIED"
+        },
+        "verdict": "DRAW"
+      }
+    },
+    {
+      "name": "the same distance from the target ties, above or below",
+      "target": 2000,
+      "today": {
+        "intakeKcal": 1900,
+        "focusSeconds": 600,
+        "tasksCompleted": 2
+      },
+      "yesterday": {
+        "intakeKcal": 2100,
+        "focusSeconds": 600,
+        "tasksCompleted": 2
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "TIED",
+          "FOCUS": "TIED",
+          "TASKS": "TIED"
+        },
+        "verdict": "DRAW"
+      }
+    },
+    {
+      "name": "a logged meal of 0 kcal still counts",
+      "target": 1500,
+      "today": {
+        "intakeKcal": 0,
+        "focusSeconds": 0,
+        "tasksCompleted": 0
+      },
+      "yesterday": {
+        "intakeKcal": 3000,
+        "focusSeconds": 0,
+        "tasksCompleted": 0
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "TIED",
+          "FOCUS": "TIED",
+          "TASKS": "TIED"
+        },
+        "verdict": "DRAW"
+      }
+    },
+    {
+      "name": "focus is compared in whole minutes",
+      "target": 2000,
+      "today": {
+        "intakeKcal": 2000,
+        "focusSeconds": 3599,
+        "tasksCompleted": 0
+      },
+      "yesterday": {
+        "intakeKcal": 2000,
+        "focusSeconds": 3540,
+        "tasksCompleted": 0
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "TIED",
+          "FOCUS": "TIED",
+          "TASKS": "TIED"
+        },
+        "verdict": "DRAW"
+      }
+    },
+    {
+      "name": "one round each and one tie is a draw",
+      "target": 2200,
+      "today": {
+        "intakeKcal": 2150,
+        "focusSeconds": 1200,
+        "tasksCompleted": 3
+      },
+      "yesterday": {
+        "intakeKcal": 2400,
+        "focusSeconds": 2400,
+        "tasksCompleted": 3
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "WON",
+          "FOCUS": "LOST",
+          "TASKS": "TIED"
+        },
+        "verdict": "DRAW"
+      }
+    },
+    {
+      "name": "two empty days draw",
+      "target": 2000,
+      "today": {
+        "intakeKcal": null,
+        "focusSeconds": 0,
+        "tasksCompleted": 0
+      },
+      "yesterday": {
+        "intakeKcal": null,
+        "focusSeconds": 0,
+        "tasksCompleted": 0
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "NO_DATA",
+          "FOCUS": "TIED",
+          "TASKS": "TIED"
+        },
+        "verdict": "DRAW"
+      }
+    },
+    {
+      "name": "winning one round and tying the rest is a win",
+      "target": 1800,
+      "today": {
+        "intakeKcal": null,
+        "focusSeconds": 61,
+        "tasksCompleted": 0
+      },
+      "yesterday": {
+        "intakeKcal": 1800,
+        "focusSeconds": 59,
+        "tasksCompleted": 0
+      },
+      "expected": {
+        "rounds": {
+          "DIET": "NO_DATA",
+          "FOCUS": "WON",
+          "TASKS": "TIED"
+        },
+        "verdict": "WIN"
+      }
+    }
+  ],
+  "scoreboard": [
+    {
+      "name": "nothing logged yet",
+      "today": "2026-12-11",
+      "target": 2000,
+      "historyDays": 7,
+      "days": {},
+      "expected": {
+        "todayVerdict": "DRAW",
+        "streakDays": 0,
+        "recentDays": [
+          "DRAW",
+          "DRAW",
+          "DRAW",
+          "DRAW",
+          "DRAW",
+          "DRAW",
+          "DRAW"
+        ]
+      }
+    },
+    {
+      "name": "today is the first day with data",
+      "today": "2026-12-11",
+      "target": 2000,
+      "historyDays": 7,
+      "days": {
+        "2026-12-11": {
+          "intakeKcal": 1900,
+          "focusSeconds": 1500,
+          "tasksCompleted": 2
+        }
+      },
+      "expected": {
+        "todayVerdict": "WIN",
+        "streakDays": 1,
+        "recentDays": [
+          "DRAW",
+          "DRAW",
+          "DRAW",
+          "DRAW",
+          "DRAW",
+          "DRAW",
+          "WIN"
+        ]
+      }
+    },
+    {
+      "name": "a losing today cannot break the streak before midnight",
+      "today": "2026-12-11",
+      "target": 2000,
+      "historyDays": 7,
+      "days": {
+        "2026-12-07": {
+          "intakeKcal": 2600,
+          "focusSeconds": 600,
+          "tasksCompleted": 1
+        },
+        "2026-12-08": {
+          "intakeKcal": 2300,
+          "focusSeconds": 1800,
+          "tasksCompleted": 2
+        },
+        "2026-12-09": {
+          "intakeKcal": 2150,
+          "focusSeconds": 2400,
+          "tasksCompleted": 3
+        },
+        "2026-12-10": {
+          "intakeKcal": 2050,
+          "focusSeconds": 3000,
+          "tasksCompleted": 4
+        },
+        "2026-12-11": {
+          "intakeKcal": 2400,
+          "focusSeconds": 1200,
+          "tasksCompleted": 1
+        }
+      },
+      "expected": {
+        "todayVerdict": "LOSE",
+        "streakDays": 4,
+        "recentDays": [
+          "DRAW",
+          "DRAW",
+          "WIN",
+          "WIN",
+          "WIN",
+          "WIN",
+          "LOSE"
+        ]
+      }
+    },
+    {
+      "name": "a winning today extends the streak",
+      "today": "2026-12-11",
+      "target": 2000,
+      "historyDays": 7,
+      "days": {
+        "2026-12-08": {
+          "intakeKcal": 2300,
+          "focusSeconds": 1800,
+          "tasksCompleted": 2
+        },
+        "2026-12-09": {
+          "intakeKcal": 2150,
+          "focusSeconds": 2400,
+          "tasksCompleted": 3
+        },
+        "2026-12-10": {
+          "intakeKcal": 2050,
+          "focusSeconds": 3000,
+          "tasksCompleted": 4
+        },
+        "2026-12-11": {
+          "intakeKcal": 2010,
+          "focusSeconds": 3600,
+          "tasksCompleted": 5
+        }
+      },
+      "expected": {
+        "todayVerdict": "WIN",
+        "streakDays": 4,
+        "recentDays": [
+          "DRAW",
+          "DRAW",
+          "DRAW",
+          "WIN",
+          "WIN",
+          "WIN",
+          "WIN"
+        ]
+      }
+    },
+    {
+      "name": "a draw ends the streak and an empty day is lost to the day before",
+      "today": "2026-12-11",
+      "target": 2000,
+      "historyDays": 7,
+      "days": {
+        "2026-12-04": {
+          "intakeKcal": 2500,
+          "focusSeconds": 600,
+          "tasksCompleted": 1
+        },
+        "2026-12-05": {
+          "intakeKcal": 2200,
+          "focusSeconds": 1200,
+          "tasksCompleted": 2
+        },
+        "2026-12-07": {
+          "intakeKcal": 2100,
+          "focusSeconds": 1200,
+          "tasksCompleted": 2
+        },
+        "2026-12-08": {
+          "intakeKcal": 2100,
+          "focusSeconds": 1200,
+          "tasksCompleted": 2
+        },
+        "2026-12-09": {
+          "intakeKcal": 2000,
+          "focusSeconds": 1800,
+          "tasksCompleted": 3
+        },
+        "2026-12-10": {
+          "focusSeconds": 2400
+        },
+        "2026-12-11": {
+          "intakeKcal": 1990,
+          "focusSeconds": 2460,
+          "tasksCompleted": 1
+        }
+      },
+      "expected": {
+        "todayVerdict": "WIN",
+        "streakDays": 1,
+        "recentDays": [
+          "WIN",
+          "LOSE",
+          "WIN",
+          "DRAW",
+          "WIN",
+          "DRAW",
+          "WIN"
+        ]
+      }
+    },
+    {
+      "name": "a shorter history and a streak across a month boundary",
+      "today": "2027-01-02",
+      "target": 1800,
+      "historyDays": 3,
+      "days": {
+        "2026-12-30": {
+          "tasksCompleted": 1
+        },
+        "2026-12-31": {
+          "tasksCompleted": 2
+        },
+        "2027-01-01": {
+          "tasksCompleted": 3
+        },
+        "2027-01-02": {
+          "tasksCompleted": 3,
+          "focusSeconds": 60
+        }
+      },
+      "expected": {
+        "todayVerdict": "WIN",
+        "streakDays": 4,
+        "recentDays": [
+          "WIN",
+          "WIN",
+          "WIN"
+        ]
+      }
+    }
+  ],
+  "profileValidation": [
+    {
+      "name": "a complete profile",
+      "today": "2026-12-11",
+      "draft": {
+        "name": "Jumin",
+        "sex": "MALE",
+        "birthYear": "1998",
+        "heightCm": "175",
+        "weightKg": "70",
+        "activityLevel": "LIGHT"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "name": "a comma works as the decimal separator",
+      "today": "2026-12-11",
+      "draft": {
+        "name": "Jumin",
+        "sex": "MALE",
+        "birthYear": "1998",
+        "heightCm": "175,5",
+        "weightKg": " 68.25 ",
+        "activityLevel": "LIGHT"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "name": "everything missing",
+      "today": "2026-12-11",
+      "draft": {
+        "name": "  ",
+        "sex": null,
+        "birthYear": "",
+        "heightCm": "",
+        "weightKg": " ",
+        "activityLevel": null
+      },
+      "expected": {
+        "valid": false,
+        "errors": {
+          "NAME": {
+            "type": "Required"
+          },
+          "SEX": {
+            "type": "Required"
+          },
+          "BIRTH_YEAR": {
+            "type": "Required"
+          },
+          "HEIGHT": {
+            "type": "Required"
+          },
+          "WEIGHT": {
+            "type": "Required"
+          },
+          "ACTIVITY_LEVEL": {
+            "type": "Required"
+          }
+        }
+      }
+    },
+    {
+      "name": "birth years outside ages 14 to 100",
+      "today": "2026-12-11",
+      "draft": {
+        "name": "Jumin",
+        "sex": "MALE",
+        "birthYear": "2013",
+        "heightCm": "175",
+        "weightKg": "70",
+        "activityLevel": "LIGHT"
+      },
+      "expected": {
+        "valid": false,
+        "errors": {
+          "BIRTH_YEAR": {
+            "type": "OutOfRange",
+            "min": 1926,
+            "max": 2012
+          }
+        }
+      }
+    },
+    {
+      "name": "the oldest and youngest birth years are allowed",
+      "today": "2026-12-11",
+      "draft": {
+        "name": "Jumin",
+        "sex": "MALE",
+        "birthYear": "1926",
+        "heightCm": "250",
+        "weightKg": "300",
+        "activityLevel": "LIGHT"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "name": "text where a number belongs",
+      "today": "2026-12-11",
+      "draft": {
+        "name": "Jumin",
+        "sex": "MALE",
+        "birthYear": "19.98",
+        "heightCm": "tall",
+        "weightKg": "70",
+        "activityLevel": "LIGHT"
+      },
+      "expected": {
+        "valid": false,
+        "errors": {
+          "BIRTH_YEAR": {
+            "type": "NotANumber"
+          },
+          "HEIGHT": {
+            "type": "NotANumber"
+          }
+        }
+      }
+    },
+    {
+      "name": "a name over 30 characters",
+      "today": "2026-12-11",
+      "draft": {
+        "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "sex": "MALE",
+        "birthYear": "1998",
+        "heightCm": "175",
+        "weightKg": "70",
+        "activityLevel": "LIGHT"
+      },
+      "expected": {
+        "valid": false,
+        "errors": {
+          "NAME": {
+            "type": "TooLong",
+            "maxLength": 30
+          }
+        }
+      }
+    },
+    {
+      "name": "height and weight out of range",
+      "today": "2026-12-11",
+      "draft": {
+        "name": "Jumin",
+        "sex": "MALE",
+        "birthYear": "1998",
+        "heightCm": "99.9",
+        "weightKg": "300.01",
+        "activityLevel": "LIGHT"
+      },
+      "expected": {
+        "valid": false,
+        "errors": {
+          "HEIGHT": {
+            "type": "OutOfRange",
+            "min": 100,
+            "max": 250
+          },
+          "WEIGHT": {
+            "type": "OutOfRange",
+            "min": 30,
+            "max": 300
+          }
+        }
+      }
+    }
+  ]
+}
